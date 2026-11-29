@@ -1,6 +1,5 @@
 from net.mcpy.client.renderer.ShaderCompiler import ShaderCompiler
-from net.mcpy.client.renderer.hud.world.ItemRenderer import ItemRenderer
-import net.mcpy.client.renderer.hud.world.ItemRenderer as ItemRendererModule
+import net.mcpy.client.renderer.hud.world.ItemRenderer as ItemRenderer
 import net.mcpy.client.GameClient as GameClient
 from net.mcpy.game.Hotbar import hotbar
 from OpenGL.GL import *
@@ -19,7 +18,7 @@ def init():
     ).createShaderProgram()
     position = glGetAttribLocation(hud_shader, "position")
     uv = glGetAttribLocation(hud_shader, "uv")
-    ItemRendererModule.init()
+    ItemRenderer.init()
 
 
 def getVertices(hotbar_selection_pos=0):
@@ -97,7 +96,6 @@ class HUDRenderer:
         glBindBuffer(GL_ARRAY_BUFFER, self.vbo)
         glBufferData(GL_ARRAY_BUFFER, self.vertices.nbytes, self.vertices, GL_DYNAMIC_DRAW)
         glBindBuffer(GL_ARRAY_BUFFER, 0)
-        self.item_renderer=ItemRenderer(hotbar)
     def render(self):
         previous_shader = glGetIntegerv(GL_CURRENT_PROGRAM)
         glUseProgram(hud_shader)
@@ -122,4 +120,4 @@ class HUDRenderer:
         glVertexAttribPointer(uv, 2, GL_FLOAT, GL_FALSE,16, ctypes.c_void_p(8))
         glEnableVertexAttribArray(uv)
     def renderItems(self):
-        self.item_renderer.render()
+        ItemRenderer.render()

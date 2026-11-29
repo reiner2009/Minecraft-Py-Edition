@@ -1,78 +1,81 @@
 from net.mcpy.client.renderer.ShaderCompiler import ShaderCompiler
-from net.mcpy.client.renderer.world.block.Models import models, uv, width, height
 import net.mcpy.client.GameClient as GameClient
+import net.mcpy.game.Hotbar as Hotbar
+import net.mcpy.client.renderer.world.block.BlockRenderer as BlockRenderer
 from OpenGL.GL import *
 import numpy as np
 import ctypes
+import glm
 
-hud_shader = None
-position = None
-aUv = None
+items=[]
 
 def init():
-    global hud_shader, position, aUv
-    hud_shader = ShaderCompiler(
-        "assets/minecraft/shader/hud.vert",
-        "assets/minecraft/shader/hud.frag"
-    ).createShaderProgram()
-    position = glGetAttribLocation(hud_shader, "position")
-    aUv = glGetAttribLocation(hud_shader, "uv")
+    global items
+    for i in range(9):
+        items.append(ItemRenderer(Hotbar.hotbar, i))
+
+def render():
+	for item in items:
+		item.render()
 
 
-def getVertices(hotbar):
+def getVertices(item):
 	vertex_array=[]
-	hotbar_item_pos=-1
 	w_width=GameClient.attributes["resolution"][0]
 	w_height=GameClient.attributes["resolution"][1]
 	aspect = w_height / w_width
-	for block in hotbar:
-		hotbar_item_pos+=1
-		hotbar_size_y=0.1
-		size_y=0.06
-		step_x = hotbar_size_y * (182 / 22) / 9 * 2 * 0.99
-		size_x = size_y * (24/23)
-		x0 = (-size_x - step_x * 4 + step_x * hotbar_item_pos) * aspect
-		y0 = -size_y - 1 + size_y + step_x/5
-		x1 = (size_x - step_x * 4 + step_x * hotbar_item_pos) * aspect
-		y1 = size_y - 1 + size_y + step_x/5
-		model=models[block.id.getAsString()+block.getState()]
-		texture=model["textures"][3]
-		u0=uv[texture][0]/width
-		u1=(uv[texture][0]+1)/width
-		v0=uv[texture][1]/height
-		v1=(uv[texture][1]+1)/height
-		for i in [
-			x0, y1, u0, v0,
-			x0, y0, u0, v1,
-			x1, y0, u1, v1,
-			x0, y1, u0, v0,
-			x1, y0, u1, v1,
-			x1, y1, u1, v0,
-		]:
-			vertex_array.append(i)
-	return vertex_array
+	size=0.08
+	return BlockRenderer.getVertices(0,0,0,item, None, size, size, size, False)
+
 
 
 class ItemRenderer:
-    def __init__(self, hotbar):
-        self.vertex_array = getVertices(hotbar)
+    def __init__(self, hotbar, count):
+        self.vertex_array = getVertices(hotbar[count])
         self.vertices = np.array(self.vertex_array, dtype=np.float32)
-        self.vertex_count = len(self.vertices) // 4
+        self.vertex_count = len(self.vertices) // 8
         self.vbo = glGenBuffers(1)
         glBindBuffer(GL_ARRAY_BUFFER, self.vbo)
         glBufferData(GL_ARRAY_BUFFER, self.vertices.nbytes, self.vertices, GL_DYNAMIC_DRAW)
         glBindBuffer(GL_ARRAY_BUFFER, 0)
+        width= GameClient.attributes["resolution"][0]
+        height= GameClient.attributes["resolution"][1]
+        aspect=width/height
+        self.projection=glm.ortho(-aspect, aspect, -1.0, 1.0, -10.0, 10.0)
+        size=0.08
+        step_x = 0.1 * (182/22) / 9 * 2 * 0.99
+        x = step_x * (count - 4)
+        y = size - 1 - size + step_x / 3
+        z = 0
+        cx = x
+        cy = y + size / 2
+        cz = z + size / 2
+        self.model=glm.mat4(1.0)
+        self.model=glm.translate(self.model, glm.vec3(cx,cy,cz))
+        self.model=glm.rotate(self.model, glm.radians(30), glm.vec3(1,0,0))
+        self.model=glm.rotate(self.model, glm.radians(45), glm.vec3(0,1,0))
+        self.model=glm.translate(self.model, glm.vec3(-size/2, -size/2, -size/2))
+        self.item_shader = ShaderCompiler(
+        "assets/minecraft/shader/item.vert",
+        "assets/minecraft/shader/item.frag"
+        ).createShaderProgram()
+        self.position = glGetAttribLocation(self.item_shader, "position")
+        self.aUv = glGetAttribLocation(self.item_shader, "texCoord")
     def render(self):
         previous_shader = glGetIntegerv(GL_CURRENT_PROGRAM)
-        glUseProgram(hud_shader)
+        glUseProgram(self.item_shader)
         glActiveTexture(GL_TEXTURE0)
-        loc_texture = glGetUniformLocation(hud_shader, "texture")
+        loc_model=glGetUniformLocation(self.item_shader, "model")
+        loc_projection=glGetUniformLocation(self.item_shader, "projection")
+        loc_texture=glGetUniformLocation(self.item_shader, "texture")
         glUniform1i(loc_texture, 0)
+        glUniformMatrix4fv(loc_model, 1, GL_FALSE, glm.value_ptr(self.model))
+        glUniformMatrix4fv(loc_projection, 1, GL_FALSE, glm.value_ptr(self.projection))
         self.bind()
         glDrawArrays(GL_TRIANGLES, 0, self.vertex_count)
         glUseProgram(previous_shader)
     def update(self, hotbar):
-        self.vertex_array = getVertices(hotbar)
+        self.vertex_array = getVertices(hotbar[count])
         self.new_vertices = np.array(self.vertex_array, dtype=np.float32)
         glBindBuffer(GL_ARRAY_BUFFER, self.vbo)
         glBufferData(GL_ARRAY_BUFFER, self.vertices.nbytes, self.new_vertices, GL_DYNAMIC_DRAW)
@@ -81,7 +84,7 @@ class ItemRenderer:
         self.new_vertices=[]
     def bind(self):
         glBindBuffer(GL_ARRAY_BUFFER, self.vbo)
-        glVertexAttribPointer(position, 2, GL_FLOAT, GL_FALSE,16, ctypes.c_void_p(0))
-        glEnableVertexAttribArray(position)
-        glVertexAttribPointer(aUv, 2, GL_FLOAT, GL_FALSE,16, ctypes.c_void_p(8))
-        glEnableVertexAttribArray(aUv)
+        glVertexAttribPointer(self.position, 3, GL_FLOAT, GL_FALSE, 32, ctypes.c_void_p(0))
+        glEnableVertexAttribArray(self.position)
+        glVertexAttribPointer(self.aUv, 2, GL_FLOAT, GL_FALSE, 32, ctypes.c_void_p(12))
+        glEnableVertexAttribArray(self.aUv)

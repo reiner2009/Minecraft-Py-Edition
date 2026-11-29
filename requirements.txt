@@ -1,9 +1,5 @@
 PyOpenGL
-screeninfo
-pygame
-jproperties
-colorama
+glfw
+pyglm
 numpy
 opensimplex
-requests
-PyInstaller
