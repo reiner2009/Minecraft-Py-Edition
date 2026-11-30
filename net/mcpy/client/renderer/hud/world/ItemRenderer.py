@@ -1,7 +1,7 @@
 from net.mcpy.client.renderer.ShaderCompiler import ShaderCompiler
 import net.mcpy.client.GameClient as GameClient
 import net.mcpy.game.Hotbar as Hotbar
-import net.mcpy.client.renderer.world.block.BlockRenderer as BlockRenderer
+import net.mcpy.client.renderer.world.item.ItemVertexProvider as ItemVertexProvider
 from OpenGL.GL import *
 import numpy as np
 import ctypes
@@ -20,12 +20,8 @@ def render():
 
 
 def getVertices(item):
-	vertex_array=[]
-	w_width=GameClient.attributes["resolution"][0]
-	w_height=GameClient.attributes["resolution"][1]
-	aspect = w_height / w_width
 	size=0.08
-	return BlockRenderer.getVertices(0,0,0,item, None, size, size, size, False)
+	return ItemVertexProvider.getVertices(0,0,0,item, size, size, size)
 
 
 

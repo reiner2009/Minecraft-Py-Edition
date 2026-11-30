@@ -6,6 +6,8 @@ import net.mcpy.game.Minecraft as Minecraft
 import net.mcpy.world.block.Blocks as Blocks
 import net.mcpy.client.renderer.world.WorldRenderer as WorldRenderer
 from net.mcpy.game.Hotbar import hotbar
+from net.mcpy.world.item.ItemUseContext import ItemUseContext
+
 
 def sin(i):
 	return glm.sin(glm.radians(i))
@@ -38,13 +40,7 @@ def registerCallbacks():
 def playerUseMouse(window, button, action, mods):
 	if button == glfw.MOUSE_BUTTON_RIGHT and action == glfw.PRESS:
 		px,py,pz,bx,by,bz=GameClient.attributes["local_player"].getTrackedPos(Minecraft.level)
-		pos=px,py,pz
-		if px!=None and py!=None and pz!=None and (Minecraft.level.getBlock(*pos)==Blocks.AIR or Minecraft.level.getBlock(*pos)==Blocks.VOID):
-			Minecraft.level.setBlock(*pos, hotbar[hotbar_selection_count % 9])
-			Minecraft.level.getBlock(*pos).onPlace(px,py,pz,bx,by,bz)
-			with Minecraft.level.lock:
-				Minecraft.level.dirty=True
-			GameTickThread.client_tick_event.set()
+		hotbar[hotbar_selection_count % 9].create().use(ItemUseContext((bx, by, bz), (px, py, pz), Minecraft.level))
 	if button == glfw.MOUSE_BUTTON_LEFT and action == glfw.PRESS:
 		px,py,pz,bx,by,bz=GameClient.attributes["local_player"].getTrackedPos(Minecraft.level)
 		pos=bx, by, bz

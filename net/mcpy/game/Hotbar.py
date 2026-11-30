@@ -1,13 +1,13 @@
-import net.mcpy.world.block.Blocks as Blocks
+import net.mcpy.world.item.Items as Items
 
 hotbar=[
-	Blocks.BEDROCK,
-	Blocks.DEPPSLATE,
-	Blocks.STONE,
-	Blocks.DIRT,
-	Blocks.GRASS_BLOCK,
-	Blocks.OAK_PLANKS,
-	Blocks.OAK_LOG,
-	Blocks.GLASS_BLOCK,
-	Blocks.STONE_BRICKS
+	Items.BEDROCK,
+	Items.DEPPSLATE,
+	Items.STONE,
+	Items.DIRT,
+	Items.GRASS_BLOCK,
+	Items.OAK_PLANKS,
+	Items.OAK_LOG,
+	Items.GLASS_BLOCK,
+	Items.STONE_BRICKS
 ]

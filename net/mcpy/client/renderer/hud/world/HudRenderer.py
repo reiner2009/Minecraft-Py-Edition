@@ -1,7 +1,6 @@
 from net.mcpy.client.renderer.ShaderCompiler import ShaderCompiler
 import net.mcpy.client.renderer.hud.world.ItemRenderer as ItemRenderer
 import net.mcpy.client.GameClient as GameClient
-from net.mcpy.game.Hotbar import hotbar
 from OpenGL.GL import *
 import numpy as np
 import ctypes

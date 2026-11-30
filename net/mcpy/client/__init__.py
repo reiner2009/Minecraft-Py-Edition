@@ -11,7 +11,8 @@ import net.mcpy.client.GameClient as GameClient
 import net.mcpy.client.input.InputHandler as InputHandler
 import net.mcpy.client.AtlasManager as AtlasManager
 import net.mcpy.game.Minecraft as Minecraft
-import net.mcpy.client.renderer.world.block.Models as BlockModels
+import net.mcpy.client.renderer.world.block.BlockModels as BlockModels
+import net.mcpy.client.renderer.world.item.ItemModels as ItemModels
 import net.mcpy.game.GameTickThread as GameTickThread
 
 
@@ -59,6 +60,7 @@ def init():
     AtlasManager.init()
     GameClient.init()
     BlockModels.init()
+    ItemModels.init()
     Renderer.init()
     GameTickThread.client_tick_thread.start()
 

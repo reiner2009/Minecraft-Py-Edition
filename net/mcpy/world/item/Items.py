@@ -1,0 +1,26 @@
+import net.mcpy.registry.Registry as Registry
+import net.mcpy.registry.Registries as Registries
+from net.mcpy.resources.Identifier import Identifier
+from net.mcpy.world.item.BlockItem import BlockItem
+from net.mcpy.world.item.Item import Item
+import net.mcpy.world.block.Blocks as Blocks
+
+def registerItem(item):
+	Registry.register(Registries.ITEM, item.id, item)
+	return item
+
+
+BEDROCK = registerItem(BlockItem(Identifier(path="bedrock"), Blocks.BEDROCK))
+DEPPSLATE = registerItem(BlockItem(Identifier(path="deepslate"), Blocks.DEPPSLATE))
+STONE = registerItem(BlockItem(Identifier(path="stone"), Blocks.STONE))
+DIRT = registerItem(BlockItem(Identifier(path="dirt"), Blocks.DIRT))
+GRASS_BLOCK = registerItem(BlockItem(Identifier(path="grass_block"), Blocks.GRASS_BLOCK))
+OAK_LEAVES = registerItem(BlockItem(Identifier(path="oak_leaves"), Blocks.OAK_LEAVES))
+OAK_LOG = registerItem(BlockItem(Identifier(path="oak_log"), Blocks.OAK_LOG))
+BLUE_STAINED_GLASS_BLOCK = registerItem(BlockItem(Identifier(path="blue_stained_glass_block"), Blocks.BLUE_STAINED_GLASS_BLOCK))
+STONE_BRICKS = registerItem(BlockItem(Identifier(path="stone_bricks"), Blocks.STONE_BRICKS))
+GLASS_BLOCK = registerItem(BlockItem(Identifier(path="glass_block"), Blocks.GLASS_BLOCK))
+OAK_PLANKS = registerItem(BlockItem(Identifier(path="oak_planks"), Blocks.OAK_PLANKS))
+
+def trigger():
+	pass

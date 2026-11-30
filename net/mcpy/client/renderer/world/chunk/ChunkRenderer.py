@@ -1,6 +1,6 @@
 from net.mcpy.client.renderer.ShaderCompiler import ShaderCompiler
 import net.mcpy.client.GameClient as GameClient
-import net.mcpy.client.renderer.world.block.BlockRenderer as BlockRenderer
+import net.mcpy.client.renderer.world.block.BlockVertexProvider as BlockRenderer
 import net.mcpy.resources.FileLoader as FileLoader
 from net.mcpy.game.Minecraft import level
 from OpenGL.GL import*

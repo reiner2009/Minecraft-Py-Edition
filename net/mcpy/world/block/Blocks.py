@@ -23,9 +23,7 @@ STONE_BRICKS=registerBlock(Block(Identifier(path="stone_bricks")))
 GLASS_BLOCK=registerBlock(Block(Identifier(path="glass_block")))
 OAK_PLANKS=registerBlock(Block(Identifier(path="oak_planks")))
 
-ready=False
+def trigger():
+	pass
 
-def init():
-	global ready
-	ready=True
 	
