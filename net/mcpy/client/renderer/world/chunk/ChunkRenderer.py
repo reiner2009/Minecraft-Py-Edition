@@ -1,6 +1,6 @@
 from net.mcpy.client.renderer.ShaderCompiler import ShaderCompiler
 import net.mcpy.client.GameClient as GameClient
-import net.mcpy.client.renderer.world.block.BlockVertexProvider as BlockRenderer
+import net.mcpy.client.renderer.world.block.BlockVertexProvider as BlockVertexProvider
 import net.mcpy.resources.FileLoader as FileLoader
 from net.mcpy.game.Minecraft import level
 from OpenGL.GL import*
@@ -79,12 +79,12 @@ class ChunkRenderer:
 			with self.chunk.lock:
 				for (x,y,z),block in self.chunk.blocks.items():
 					if getRenderData(block)==self.block_render_type:
-						for num in BlockRenderer.getVertices(self.chunk.x * 8 + x, self.chunk.y * 16 + y, self.chunk.z * 8 + z, block, level):
+						for num in BlockVertexProvider.getVertices(self.chunk.x * 8 + x, self.chunk.y * 16 + y, self.chunk.z * 8 + z, block, level):
 							self.vertex_array.append(num)
 				if self.block_render_type=="solide":
 					for (x,y,z),block in self.chunk.blocks.items():
 						if getRenderData(block)=="cutout":
-							for num in BlockRenderer.getVertices(self.chunk.x * 8 + x, self.chunk.y * 16 + y, self.chunk.z * 8 + z, block, level):
+							for num in BlockVertexProvider.getVertices(self.chunk.x * 8 + x, self.chunk.y * 16 + y, self.chunk.z * 8 + z, block, level):
 								self.vertex_array.append(num)
 			self.chunk.dirty=False
 			if set_dirty:

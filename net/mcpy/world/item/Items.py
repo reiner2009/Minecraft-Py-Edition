@@ -2,7 +2,6 @@ import net.mcpy.registry.Registry as Registry
 import net.mcpy.registry.Registries as Registries
 from net.mcpy.resources.Identifier import Identifier
 from net.mcpy.world.item.BlockItem import BlockItem
-from net.mcpy.world.item.Item import Item
 import net.mcpy.world.block.Blocks as Blocks
 
 def registerItem(item):

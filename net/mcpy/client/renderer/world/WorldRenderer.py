@@ -7,7 +7,6 @@ from net.mcpy.client.renderer.world.BlockOutlinesRenderer import BlockOutlinesRe
 import net.mcpy.client.renderer.hud.world.HudRenderer as HudRendererModule
 from net.mcpy.client.renderer.hud.world.HudRenderer import HUDRenderer
 import net.mcpy.client.GameClient as GameClient
-import time
 
 level_renderer=None
 
