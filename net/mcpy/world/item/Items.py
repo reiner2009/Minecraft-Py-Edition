@@ -2,6 +2,7 @@ import net.mcpy.registry.Registry as Registry
 import net.mcpy.registry.Registries as Registries
 from net.mcpy.resources.Identifier import Identifier
 from net.mcpy.world.item.BlockItem import BlockItem
+from net.mcpy.world.item.Item import Item
 import net.mcpy.world.block.Blocks as Blocks
 
 def registerItem(item):
@@ -20,6 +21,7 @@ BLUE_STAINED_GLASS_BLOCK = registerItem(BlockItem(Identifier(path="blue_stained_
 STONE_BRICKS = registerItem(BlockItem(Identifier(path="stone_bricks"), Blocks.STONE_BRICKS))
 GLASS_BLOCK = registerItem(BlockItem(Identifier(path="glass_block"), Blocks.GLASS_BLOCK))
 OAK_PLANKS = registerItem(BlockItem(Identifier(path="oak_planks"), Blocks.OAK_PLANKS))
+STICK=registerItem(Item(Identifier(path="stick")))
 
 def trigger():
 	pass

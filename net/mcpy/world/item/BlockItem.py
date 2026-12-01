@@ -7,7 +7,6 @@ class BlockItem(Item):
 		super().__init__(id)
 		self.block=block
 	def use(self, context):
-		print(context)
 		place_x, place_y, place_z=context.place_pos
 		level=context.level
 		if place_x!=None and place_y!=None and place_z!=None and (level.getBlock(*context.place_pos)==Blocks.AIR or level.getBlock(*context.place_pos)==Blocks.VOID):

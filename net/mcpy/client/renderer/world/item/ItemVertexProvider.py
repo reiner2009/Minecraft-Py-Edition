@@ -14,7 +14,15 @@ def getByModel(model, face_arrays, x, y, z, size_x, size_y, size_z):
 			v1=(uv[texture][1]+1)/height
 			for num in face_arrays[face](u0,u1,v0,v1, x_offset=x, y_offset=y, z_offset=z, size_x=size_x, size_y=size_y, size_z=size_z):
 				vertices.append(num)
-	else:
+	if model["type"]=="generated":
+		texture="missing"
+		u0=uv[texture][0]/width
+		u1=(uv[texture][0]+1)/width
+		v0=uv[texture][1]/height
+		v1=(uv[texture][1]+1)/height
+		for num in face_arrays[5](u0,u1,v0,v1, x_offset=x, y_offset=y, z_offset=z, size_x=size_x*1.5, size_y=size_y*1.5, size_z=size_z*1.5):
+			vertices.append(num)
+	if model["type"]=="custom_model":
 		for element in model["elements"].values():
 			model_custom_uv=element["custom_uv"]
 			model_texture_names=element["textures"]

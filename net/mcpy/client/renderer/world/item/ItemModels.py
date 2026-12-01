@@ -8,7 +8,7 @@ width=atlas_data["width"]
 height=atlas_data["height"]
 uv=atlas_data["uv"]
 
-def load_model(id):
+def loadModel(id):
 	name=id.path
 	try:
 		model=json.load(open(FileLoader.getFromModOrFrozen("assets/"+id.namespace+"/models/item/"+name+".json")))
@@ -23,4 +23,4 @@ models={}
 def init():
 	for registry in Registry.registries["item"]:
 		id=registry[0]
-		models[id.getAsString()]=load_model(Identifier(path=id.path))
+		models[id.getAsString()]=loadModel(Identifier(path=id.path))

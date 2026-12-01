@@ -2,6 +2,7 @@ from net.mcpy.client.renderer.ShaderCompiler import ShaderCompiler
 import net.mcpy.client.GameClient as GameClient
 import net.mcpy.game.Hotbar as Hotbar
 import net.mcpy.client.renderer.world.item.ItemVertexProvider as ItemVertexProvider
+from net.mcpy.client.renderer.world.item.ItemModels import models
 from OpenGL.GL import *
 import numpy as np
 import ctypes
@@ -48,9 +49,12 @@ class ItemRenderer:
         cz = z + size / 2
         self.model=glm.mat4(1.0)
         self.model=glm.translate(self.model, glm.vec3(cx,cy,cz))
-        self.model=glm.rotate(self.model, glm.radians(30), glm.vec3(1,0,0))
-        self.model=glm.rotate(self.model, glm.radians(45), glm.vec3(0,1,0))
-        self.model=glm.translate(self.model, glm.vec3(-size/2, -size/2, -size/2))
+        if models[hotbar[count].id.getAsString()]["type"]!="generated":
+            self.model=glm.rotate(self.model, glm.radians(30), glm.vec3(1,0,0))
+            self.model=glm.rotate(self.model, glm.radians(45), glm.vec3(0,1,0))
+            self.model=glm.translate(self.model, glm.vec3(-size/2, -size/2, -size/2))
+        else:
+            self.model=glm.translate(self.model, glm.vec3(-size+size/4, -size+size/4, -size))
         self.item_shader = ShaderCompiler(
         "assets/minecraft/shader/item.vert",
         "assets/minecraft/shader/item.frag"
@@ -70,14 +74,6 @@ class ItemRenderer:
         self.bind()
         glDrawArrays(GL_TRIANGLES, 0, self.vertex_count)
         glUseProgram(previous_shader)
-    def update(self, hotbar):
-        self.vertex_array = getVertices(hotbar[count])
-        self.new_vertices = np.array(self.vertex_array, dtype=np.float32)
-        glBindBuffer(GL_ARRAY_BUFFER, self.vbo)
-        glBufferData(GL_ARRAY_BUFFER, self.vertices.nbytes, self.new_vertices, GL_DYNAMIC_DRAW)
-        glBindBuffer(GL_ARRAY_BUFFER, 0)
-        self.vertices=self.new_vertices
-        self.new_vertices=[]
     def bind(self):
         glBindBuffer(GL_ARRAY_BUFFER, self.vbo)
         glVertexAttribPointer(self.position, 3, GL_FLOAT, GL_FALSE, 32, ctypes.c_void_p(0))

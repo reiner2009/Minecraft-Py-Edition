@@ -1,7 +1,7 @@
 import net.mcpy.world.item.Items as Items
 
 hotbar=[
-	Items.BEDROCK,
+	Items.STICK,
 	Items.DEPPSLATE,
 	Items.STONE,
 	Items.DIRT,
