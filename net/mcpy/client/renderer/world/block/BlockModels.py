@@ -8,7 +8,7 @@ width=atlas_data["width"]
 height=atlas_data["height"]
 uv=atlas_data["uv"]
 
-def load_model(id):
+def loadModel(id):
 	name=id.path
 	try:
 		model=json.load(open(FileLoader.getFromModOrFrozen("assets/"+id.namespace+"/models/block/"+name+".json")))
@@ -25,4 +25,4 @@ def init():
 		id=registry[0]
 		all_block_states=registry[1].getBlockState()["all"]
 		for state in all_block_states:
-			models[id.getAsString()+state]=load_model(Identifier(path=id.path+state))
+			models[id.getAsString()+state]=loadModel(Identifier(path=id.path+state))

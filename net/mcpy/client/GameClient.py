@@ -7,7 +7,7 @@ crosshair_texture=None
 
 def init():
 	global textures, block_atlas, crosshair_texture
-	block_atlas=load_texture("assets/minecraft/textures/block/atlas.png")
+	block_atlas=load_texture("assets/minecraft/textures/atlas.png")
 	hud_atlas=load_texture("assets/minecraft/textures/gui/sprites/hud/atlas.png")
 	textures={"block_atlas":block_atlas, "hud_atlas":hud_atlas}
 

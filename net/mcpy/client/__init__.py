@@ -14,6 +14,8 @@ import net.mcpy.game.Minecraft as Minecraft
 import net.mcpy.client.renderer.world.block.BlockModels as BlockModels
 import net.mcpy.client.renderer.world.item.ItemModels as ItemModels
 import net.mcpy.game.GameTickThread as GameTickThread
+import net.mcpy.game.GameStates as GameStates
+
 
 
 window = None
@@ -23,6 +25,7 @@ height = None
 def init():
     global window, width, height
     Minecraft.init()
+    GameStates.trigger()
     if not glfw.init():
         raise RuntimeError("Failed to load GLFW")
     monitor = glfw.get_primary_monitor()

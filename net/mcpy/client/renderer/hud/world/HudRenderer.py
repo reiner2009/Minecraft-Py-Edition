@@ -1,23 +1,29 @@
 from net.mcpy.client.renderer.ShaderCompiler import ShaderCompiler
-import net.mcpy.client.renderer.hud.world.ItemRenderer as ItemRenderer
+import net.mcpy.client.renderer.hud.world.HotbarItemRenderer as HotbarItemRenderer
+from net.mcpy.client.renderer.hud.world.InventoryRenderer import InventoryRenderer
+import net.mcpy.client.renderer.hud.world.InventoryRenderer as InventoryRendererModule
 import net.mcpy.client.GameClient as GameClient
+import net.mcpy.game.GameStates as GameStates
 from OpenGL.GL import *
 import numpy as np
 import ctypes
 
 hud_shader = None
+inventory_renderer=None
 position = None
 uv = None
 
 def init():
-    global hud_shader, position, uv
+    global hud_shader, position, uv, inventory_renderer
     hud_shader = ShaderCompiler(
         "assets/minecraft/shader/hud.vert",
         "assets/minecraft/shader/hud.frag"
     ).createShaderProgram()
     position = glGetAttribLocation(hud_shader, "position")
     uv = glGetAttribLocation(hud_shader, "uv")
-    ItemRenderer.init()
+    HotbarItemRenderer.init()
+    InventoryRendererModule.init()
+    inventory_renderer=InventoryRenderer()
 
 
 def getVertices(hotbar_selection_pos=0):
@@ -119,4 +125,6 @@ class HUDRenderer:
         glVertexAttribPointer(uv, 2, GL_FLOAT, GL_FALSE,16, ctypes.c_void_p(8))
         glEnableVertexAttribArray(uv)
     def renderItems(self):
-        ItemRenderer.render()
+        HotbarItemRenderer.render()
+        if GameStates.INVENTORY_OPEN:
+            inventory_renderer.render()

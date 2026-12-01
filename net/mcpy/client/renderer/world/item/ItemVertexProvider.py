@@ -15,7 +15,7 @@ def getByModel(model, face_arrays, x, y, z, size_x, size_y, size_z):
 			for num in face_arrays[face](u0,u1,v0,v1, x_offset=x, y_offset=y, z_offset=z, size_x=size_x, size_y=size_y, size_z=size_z):
 				vertices.append(num)
 	if model["type"]=="generated":
-		texture="missing"
+		texture=model["texture"]
 		u0=uv[texture][0]/width
 		u1=(uv[texture][0]+1)/width
 		v0=uv[texture][1]/height
