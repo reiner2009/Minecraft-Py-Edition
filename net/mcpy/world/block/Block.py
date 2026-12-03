@@ -25,5 +25,5 @@ class Block:
 		return self.block_state["all"]
 	def setState(self, state_type, state):
 		self.block_state[state_type]=state
-	def onPlace(self, px,py,pz,bx,by,bz):
+	def onPlace(self, px,py,pz,bx,by,bz, entity):
 		pass

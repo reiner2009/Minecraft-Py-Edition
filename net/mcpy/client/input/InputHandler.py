@@ -5,9 +5,12 @@ import net.mcpy.game.GameTickThread as GameTickThread
 import net.mcpy.game.Minecraft as Minecraft
 import net.mcpy.world.block.Blocks as Blocks
 import net.mcpy.client.renderer.world.WorldRenderer as WorldRenderer
+from net.mcpy.client.renderer.hud.world import InventoryItemRenderer
 from net.mcpy.game.Hotbar import hotbar
+from net.mcpy.world.item.Item import Item
 from net.mcpy.world.item.ItemUseContext import ItemUseContext
 import net.mcpy.game.GameStates as GameStates
+import net.mcpy.client.renderer.hud.world.HotbarItemRenderer as HotbarItemRenderer
 
 
 def sin(i):
@@ -42,7 +45,7 @@ def playerUseMouse(window, button, action, mods):
 	if not GameStates.WORLD_INTERACTION_BLOCKED:
 		if button == glfw.MOUSE_BUTTON_RIGHT and action == glfw.PRESS:
 			px,py,pz,bx,by,bz=GameClient.attributes["local_player"].getTrackedPos(Minecraft.level)
-			hotbar[hotbar_selection_count % 9].create().use(ItemUseContext((bx, by, bz), (px, py, pz), Minecraft.level))
+			hotbar[hotbar_selection_count % 9].create().use(ItemUseContext((bx, by, bz), (px, py, pz), Minecraft.level, GameClient.attributes["local_player"]))
 		if button == glfw.MOUSE_BUTTON_LEFT and action == glfw.PRESS:
 			px,py,pz,bx,by,bz=GameClient.attributes["local_player"].getTrackedPos(Minecraft.level)
 			pos=bx, by, bz
@@ -51,6 +54,12 @@ def playerUseMouse(window, button, action, mods):
 				with Minecraft.level.lock:
 					Minecraft.level.dirty=True
 				GameTickThread.client_tick_event.set()
+	if GameStates.INVENTORY_OPEN:
+		if button==glfw.MOUSE_BUTTON_LEFT and action==glfw.PRESS:
+			x, y = glfw.get_cursor_pos(window)
+			item=InventoryItemRenderer.getItemAtPos(x,y)
+			if isinstance(item, Item):
+				HotbarItemRenderer.update(hotbar_selection_count, item)
 
 def scrollCallback(window, x_offset, y_offset):
 	global hotbar_selection_count

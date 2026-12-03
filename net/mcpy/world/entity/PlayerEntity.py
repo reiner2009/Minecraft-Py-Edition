@@ -20,7 +20,11 @@ class PlayerEntity(Entity):
 			return (block + 1 - pos) / direction
 		elif direction < 0:
 			return (pos - block) / -direction
-		return math.inf
+		return math.inf#
+	def getFacing(self):
+		directions = ["south", "east", "north", "west"]
+		index = round(self.yaw / 90) % 4
+		return directions[index]
 	def getTrackedPos(self, level):
 		ran=0
 		dx,dy,dz=self.getLookDirectionVector()

@@ -11,7 +11,7 @@ class BlockItem(Item):
 		level=context.level
 		if place_x!=None and place_y!=None and place_z!=None and (level.getBlock(*context.place_pos)==Blocks.AIR or level.getBlock(*context.place_pos)==Blocks.VOID):
 			level.setBlock(*context.place_pos, self.block)
-			level.getBlock(*context.place_pos).onPlace(*context.place_pos, *context.break_pos)
+			level.getBlock(*context.place_pos).onPlace(*context.place_pos, *context.break_pos, context.entity)
 			with level.lock:
 				level.dirty = True
 			GameTickThread.client_tick_event.set()

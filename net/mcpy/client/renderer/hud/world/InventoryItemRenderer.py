@@ -8,20 +8,22 @@ import numpy as np
 import ctypes
 import glm
 
-items=[]
+item_renderers=[]
 item_shader=None
+items={}
+
 
 def init():
-    global items, item_shader
+    global item_renderers, item_shader
     item_shader = ShaderCompiler(
         "assets/minecraft/shader/item.vert",
         "assets/minecraft/shader/item.frag"
     ).createShaderProgram()
     for i in range(len(Inventory.inventory)):
-        items.append(InventoryItemRenderer(Inventory.inventory, i))
+        item_renderers.append(InventoryItemRenderer(Inventory.inventory, i))
 
 def render():
-	for item in items:
+	for item in item_renderers:
 		item.render()
 
 
@@ -29,6 +31,20 @@ def getVertices(item):
 	size=0.08
 	return ItemVertexProvider.getVertices(0,0,0,item, size, size, size)
 
+def addPos(x0, y0, x1, y1, item):
+    width, height = GameClient.attributes["resolution"]
+    aspect=width/height
+    x0 = (x0 + aspect) / (2 * aspect) * width
+    x1 = (x1 + aspect) / (2 * aspect) * width
+    y0 = (1 - y0) / 2 * height
+    y1 = (1 - y1) / 2 * height
+    items[(x0, y0, x1, y1)] = item
+
+def getItemAtPos(x, y):
+    for (x0, y0, x1, y1), item in items.items():
+        if min(x0, x1) <= x <= max(x0, x1) and min(y0, y1) <= y <= max(y0, y1):
+            return item
+    return None
 
 class InventoryItemRenderer:
     def __init__(self, inventory, count):
@@ -62,6 +78,7 @@ class InventoryItemRenderer:
             self.model=glm.translate(self.model, glm.vec3(-size/2, -size/2, -size/2))
         else:
             self.model=glm.translate(self.model, glm.vec3(-size+size/4, -size+size/4, -size))
+        addPos(cx-size, cy-size, cx+size, cy+size, inventory[count])
         self.position = glGetAttribLocation(item_shader, "position")
         self.aUv = glGetAttribLocation(item_shader, "texCoord")
     def render(self):

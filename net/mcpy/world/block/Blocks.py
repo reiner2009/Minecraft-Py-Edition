@@ -3,6 +3,7 @@ import net.mcpy.registry.Registries as Registries
 from net.mcpy.resources.Identifier import Identifier
 from net.mcpy.world.block.AxisBlock import AxisBlock
 from net.mcpy.world.block.Block import Block
+from net.mcpy.world.block.CardinalableBlock import CardinalableBlock
 
 
 def registerBlock(block):
@@ -10,9 +11,11 @@ def registerBlock(block):
 	return block
 
 AIR=registerBlock(Block(Identifier(path="air")))
-VOID=registerBlock(Block(Identifier(path="void")))
 BEDROCK=registerBlock(Block(Identifier(path="bedrock")))
+CRAFTING_TABLE=registerBlock(CardinalableBlock(Identifier(path="crafting_table")))
+CYAN_WOOL=registerBlock(Block(Identifier(path="cyan_wool")))
 DEPPSLATE=registerBlock(AxisBlock(Identifier(path="deepslate")))
+FURNACE=registerBlock(CardinalableBlock(Identifier(path="furnace")))
 STONE=registerBlock(Block(Identifier(path="stone")))
 DIRT=registerBlock(Block(Identifier(path="dirt")))
 GRASS_BLOCK=registerBlock(Block(Identifier(path="grass_block")))
@@ -22,6 +25,7 @@ BLUE_STAINED_GLASS_BLOCK=registerBlock(Block(Identifier(path="blue_stained_glass
 STONE_BRICKS=registerBlock(Block(Identifier(path="stone_bricks")))
 GLASS_BLOCK=registerBlock(Block(Identifier(path="glass_block")))
 OAK_PLANKS=registerBlock(Block(Identifier(path="oak_planks")))
+VOID=registerBlock(Block(Identifier(path="void")))
 
 def trigger():
 	pass

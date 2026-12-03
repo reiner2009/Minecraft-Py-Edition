@@ -11,7 +11,10 @@ def registerItem(item):
 
 
 BEDROCK = registerItem(BlockItem(Identifier(path="bedrock"), Blocks.BEDROCK))
+CRAFTING_TABLE=registerItem(BlockItem(Identifier(path="crafting_table"), Blocks.CRAFTING_TABLE))
+CYAN_WOOL=registerItem(BlockItem(Identifier(path="cyan_wool"), Blocks.CYAN_WOOL))
 DEPPSLATE = registerItem(BlockItem(Identifier(path="deepslate"), Blocks.DEPPSLATE))
+FURNACE = registerItem(BlockItem(Identifier(path="furnace"), Blocks.FURNACE))
 STONE = registerItem(BlockItem(Identifier(path="stone"), Blocks.STONE))
 DIRT = registerItem(BlockItem(Identifier(path="dirt"), Blocks.DIRT))
 GRASS_BLOCK = registerItem(BlockItem(Identifier(path="grass_block"), Blocks.GRASS_BLOCK))
