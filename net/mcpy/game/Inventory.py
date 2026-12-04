@@ -1,5 +1,4 @@
 import net.mcpy.world.item.Items as Items
 
-inventory=[ Items.SWORD,     Items.OAK_PLANKS, Items.GLASS_BLOCK,    Items.STONE_BRICKS, Items.BLUE_STAINED_GLASS_BLOCK, Items.OAK_LOG, Items.OAK_LEAVES, Items.BEDROCK, Items.GRASS_BLOCK,
-            Items.DEPPSLATE, Items.DIRT,       Items.CRAFTING_TABLE, Items.CYAN_WOOL,    Items.FURNACE
-]
+inventory=[Items.BEDROCK, Items.BLUE_STAINED_GLASS_BLOCK, Items.CRAFTING_TABLE, Items.CYAN_WOOL, Items.DEPPSLATE, Items.DIRT, Items.FURNACE, Items.GLASS_PANE, Items.GLASS_BLOCK, Items.GRASS_BLOCK,
+           Items.OAK_DOOR, Items.OAK_LEAVES, Items.OAK_LOG, Items.OAK_PLANKS, Items.STONE, Items.STONE_BRICKS, Items.SWORD]

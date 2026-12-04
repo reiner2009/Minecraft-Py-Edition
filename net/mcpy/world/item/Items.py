@@ -11,19 +11,21 @@ def registerItem(item):
 
 
 BEDROCK = registerItem(BlockItem(Identifier(path="bedrock"), Blocks.BEDROCK))
+BLUE_STAINED_GLASS_BLOCK = registerItem(BlockItem(Identifier(path="blue_stained_glass_block"), Blocks.BLUE_STAINED_GLASS_BLOCK))
 CRAFTING_TABLE=registerItem(BlockItem(Identifier(path="crafting_table"), Blocks.CRAFTING_TABLE))
 CYAN_WOOL=registerItem(BlockItem(Identifier(path="cyan_wool"), Blocks.CYAN_WOOL))
 DEPPSLATE = registerItem(BlockItem(Identifier(path="deepslate"), Blocks.DEPPSLATE))
-FURNACE = registerItem(BlockItem(Identifier(path="furnace"), Blocks.FURNACE))
-STONE = registerItem(BlockItem(Identifier(path="stone"), Blocks.STONE))
 DIRT = registerItem(BlockItem(Identifier(path="dirt"), Blocks.DIRT))
+FURNACE = registerItem(BlockItem(Identifier(path="furnace"), Blocks.FURNACE))
+GLASS_PANE = registerItem(BlockItem(Identifier(path="glass_pane"), Blocks.GLASS_PANE))
+GLASS_BLOCK = registerItem(BlockItem(Identifier(path="glass_block"), Blocks.GLASS_BLOCK))
 GRASS_BLOCK = registerItem(BlockItem(Identifier(path="grass_block"), Blocks.GRASS_BLOCK))
+OAK_DOOR=registerItem(BlockItem(Identifier(path="oak_door"), Blocks.OAK_DOOR))
 OAK_LEAVES = registerItem(BlockItem(Identifier(path="oak_leaves"), Blocks.OAK_LEAVES))
 OAK_LOG = registerItem(BlockItem(Identifier(path="oak_log"), Blocks.OAK_LOG))
-BLUE_STAINED_GLASS_BLOCK = registerItem(BlockItem(Identifier(path="blue_stained_glass_block"), Blocks.BLUE_STAINED_GLASS_BLOCK))
-STONE_BRICKS = registerItem(BlockItem(Identifier(path="stone_bricks"), Blocks.STONE_BRICKS))
-GLASS_BLOCK = registerItem(BlockItem(Identifier(path="glass_block"), Blocks.GLASS_BLOCK))
 OAK_PLANKS = registerItem(BlockItem(Identifier(path="oak_planks"), Blocks.OAK_PLANKS))
+STONE = registerItem(BlockItem(Identifier(path="stone"), Blocks.STONE))
+STONE_BRICKS = registerItem(BlockItem(Identifier(path="stone_bricks"), Blocks.STONE_BRICKS))
 SWORD=registerItem(Item(Identifier(path="sword")))
 
 def trigger():

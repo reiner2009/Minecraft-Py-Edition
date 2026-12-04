@@ -5,7 +5,7 @@ class AxisBlock(Block):
 		super().__init__(id)
 		self.state_id = "axis"
 		self.block_state = {"axis": "y", "all": ["x", "y", "z"]}
-	def onPlace(self, px,py,pz,bx,by,bz, entity):
+	def onPlace(self, px,py,pz,bx,by,bz, entity, level):
 		if px!=bx:
 			self.setState("axis", "x")
 		if py!=by:

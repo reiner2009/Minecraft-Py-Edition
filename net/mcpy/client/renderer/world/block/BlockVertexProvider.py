@@ -8,6 +8,18 @@ render_data = json.load(open(FileLoader.getFromModOrFrozen("assets/minecraft/ren
 
 vertices=[]
 
+def checkCulling(data, neighbor, level):
+	if data==True:
+		return True
+	if isinstance(data, list):
+		if level.getBlock(*neighbor).id.getAsString()+level.getBlock(*neighbor).getState() in data:
+			return False
+		else:
+			return True
+	else:
+		return False
+
+
 def getVertices(x,y,z, block, level, size_x=1, size_y=1, size_z=1, culling=True):
 	global vertices
 	vertices=[]
@@ -29,8 +41,9 @@ def getVertices(x,y,z, block, level, size_x=1, size_y=1, size_z=1, culling=True)
 			model_custom_uv=element["custom_uv"]
 			model_texture_names=element["textures"]
 			model_vertices=element["vertices"]
+			not_cullable=element["not_cullable"]
 			for face in range(6):
-				if (getattr(level, "getBlock", lambda *args, **kwargs: Blocks.AIR)(*neighbors[face]).id.getAsString() in render_data["cutout"] or (level.getBlock(*neighbors[face]).id.getAsString() in render_data["translucent"] and block.id.getAsString() not in render_data["translucent"])) or not culling:
+				if (getattr(level, "getBlock", lambda *args, **kwargs: Blocks.AIR)(*neighbors[face]).id.getAsString() in render_data["cutout"] or (level.getBlock(*neighbors[face]).id.getAsString() in render_data["translucent"] and block.id.getAsString() not in render_data["translucent"])) or not culling or checkCulling(not_cullable[face], neighbors[face], level):
 					texture=model_texture_names[face]
 					if model_custom_uv[face]==False:
 						u0=uv[texture][0]/width

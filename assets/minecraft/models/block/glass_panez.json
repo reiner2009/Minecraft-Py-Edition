@@ -1,11 +1,11 @@
 {
-  "type":"custom_model",
+  "type": "custom_model",
   "elements": {
     "glass": {
-      "textures": ["", "", "glass_block", "", "glass_block", ""],
-      "vertices": [-1,-1,-0.125,1,1,0.125],
-      "not_cullable": ["only_when_fully_covered", "only_when_fully_covered", true, "only_when_fully_covered", true, "only_when_fully_covered"],
-      "custom_uv": [[[6.4375,6],[6.4375,5],[6.5625,5],[6.5625,6]], [[6.4375,6],[6.4375,5],[6.5625,5],[6.5625,6]], false, [[6.4375,5],[6.5625,5],[6.5625,6],[6.4375,6]], false, [[6.4375,5],[6.5625,5],[6.5625,6],[6.4375,6]]]
+      "textures": ["", "", "", "", "glass_block", "glass_block"],
+      "vertices": [0, 0, 0.475, 1, 1, 0.625],
+      "not_cullable": [["minecraft:glass_panez"], ["minecraft:glass_panez"], ["minecraft:glass_panez"], ["minecraft:glass_panez"], true, true],
+      "custom_uv": [[[6.4375, 5], [6.5625, 5]], [[6.4375, 5], [6.5625, 5]], [[6.4375, 5], [6.5625, 5]], [[6.4375, 5], [6.5625, 5]], false, false]
     }
   }
 }

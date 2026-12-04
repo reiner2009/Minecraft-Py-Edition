@@ -51,15 +51,13 @@ def generateWorld(seed):
 			ay=getNoise(x,z, noise)
 			level.setBlock(x,-21,z, Blocks.BEDROCK)
 			for y in range(-20, ay+1):
-				if y < createRng(seed, "deepslate_height", x, 0, z).randint(0, 3):
-					level.setBlock(x,y,z, Blocks.DEPPSLATE)
-				else:
-					level.setBlock(x,y,z, Blocks.STONE)
+				if not isSpaghettiCave(x, y, z, cave_noise_0, cave_noise_1):
+					if y < createRng(seed, "deepslate_height", x, 0, z).randint(0, 3):
+						level.setBlock(x,y,z, Blocks.DEPPSLATE)
+					else:
+						level.setBlock(x,y,z, Blocks.STONE)
 			level.setBlock(x,ay+1,z, Blocks.DIRT)
 			level.setBlock(x,ay+2,z, Blocks.GRASS_BLOCK)
-			for y in range(-18, ay+3):
-				if isSpaghettiCave(x,y,z, cave_noise_0, cave_noise_1):
-					level.setBlock(x,y,z,Blocks.AIR)
 			for id, feature_content in features.items():
 				feature_class=feature_content[0]
 				feature_data=feature_content[1]

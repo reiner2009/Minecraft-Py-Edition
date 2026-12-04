@@ -1,13 +1,14 @@
-from net.minecraft.world.block import*
-from net.minecraft.world.block.Block import Block
+from net.mcpy.world.block import Blocks
+from net.mcpy.world.block.Block import Block
 
 class DoorBlock(Block):
-    def __init__(self, NAME):
-        super().__init__(NAME)
+    def __init__(self, id):
+        super().__init__(id)
         self.up_nighbour=None
         self.down_nighbour=None
-        self.DIRECTION=DoorSetProperty()
         self.STATE="closed"
+        self.state_id = "door_state"
+        self.block_state = {self.state_id: "south0", "all": ["north0", "south0", "west0", "east0", "north1", "south1", "west1", "east1"]}
         self.VERTICAL_DIRECTION="0"
         self.opening_keys={
             "east":"south",
@@ -21,65 +22,30 @@ class DoorBlock(Block):
             "north":"west",
             "east":"north"
         }
-    @Override
-    def setProperty(self, property):
-        self.DIRECTION.setDirection(property)
-    @Override
-    def getProperty(self, entity=None):
-        if entity:
-            self.setPropertyByPlayer(entity)
-        return self.DIRECTION.getDirection()
-    @Override
-    def setPropertyByPlayer(self, entity):
-        from net.minecraft.world.chunk.Chunk import get_block
-        if get_block(self.MAP_POSITION[0],self.MAP_POSITION[1]-1,self.MAP_POSITION[2])=="oak_door":
-            self.VERTICAL_DIRECTION="0"
-        self.DIRECTION.setDirection(entity.get_cardinal_direction_facing()+self.VERTICAL_DIRECTION)
-    @Override
-    def getDefaultProperty(self):
-        return "south0"
-    @Override
-    def getProperties(self):
-        return self.DIRECTION.getDirectionKeys()
-    def setVerticalDirection(self, direction):
-        self.VERTICAL_DIRECTION=direction
-    def getVerticalDirection(self):
-        return self.VERTICAL_DIRECTION
-    def setState(self, state):
-        self.STATE=state
-    @Override
-    def onPlace(self, entity, block_sound_volume):
-        self.up_nighbour = self.MAP_POSITION[0], self.MAP_POSITION[1] + 1, self.MAP_POSITION[2]
-        self.down_nighbour = self.MAP_POSITION[0], self.MAP_POSITION[1] - 1, self.MAP_POSITION[2]
-        from net.minecraft.world.chunk.Chunk import set_block, get_block, get_block_data
-        if get_block(*self.up_nighbour)=="air":
-            set_block(*self.up_nighbour, "oak_door")
-            get_block_data(*self.up_nighbour).setProperty(self.DIRECTION.getDirection()[:-1]+"1")
-            get_block_data(*self.up_nighbour).setVerticalDirection("1")
-            super().finallyPlace(entity, block_sound_volume)
+    def onPlace(self, px,py,pz,bx,by,bz, entity, level):
+        self.x, self.y, self.z=self.pos
+        self.up_nighbour = self.x, self.y + 1, self.z
+        self.down_nighbour = self.x, self.y - 1, self.z
+        print(level.getBlock(*self.up_nighbour).id.getAsString())
+        if level.getBlock(*self.up_nighbour)==Blocks.AIR:
+            level.setBlock(*self.up_nighbour, Blocks.OAK_DOOR)
+            self.up_part=level.getBlock(*self.up_nighbour)
+            self.up_part.setState(self.up_part.state_id, self.getState()[:-1]+"1")
+            self.up_part.VERTICAL_DIRECTION="1"
         else:
-            set_block(*self.MAP_POSITION, "air")
-    def breakOtherDoor(self):
-        self.up_nighbour = self.MAP_POSITION[0], self.MAP_POSITION[1] + 1, self.MAP_POSITION[2]
-        self.down_nighbour = self.MAP_POSITION[0], self.MAP_POSITION[1] - 1, self.MAP_POSITION[2]
-        from net.minecraft.world.chunk.Chunk import set_block, get_block_data, get_block
+            level.setBlock(self.x, self.y, self.z, Blocks.AIR)
+    """def onBreak(self):
         if get_block(*self.up_nighbour)=="oak_door":
             if get_block_data(*self.up_nighbour).getVerticalDirection()=="1":
                 set_block(*self.up_nighbour, "air")
         if get_block(*self.down_nighbour) == "oak_door":
             if get_block_data(*self.down_nighbour).getVerticalDirection()=="0":
-                set_block(*self.down_nighbour, "air")
-    @Override
-    def onBreak(self, entity):
-        self.breakOtherDoor()
-    @Override
-    def getVoxelShape(self):
-        return self.getCollisionShape()
-    @Override
-    def onInteraction(self, entity, block_sound_volume):
+                set_block(*self.down_nighbour, "air")"""
+    def placeableBlockDuringInteraction(self):
+        return False
+    """def interact(self):
         self.up_nighbour = self.MAP_POSITION[0], self.MAP_POSITION[1] + 1, self.MAP_POSITION[2]
         self.down_nighbour = self.MAP_POSITION[0], self.MAP_POSITION[1] - 1, self.MAP_POSITION[2]
-        from net.minecraft.world.chunk.Chunk import get_block_data
         if self.STATE=="closed":
             self.STATE="open"
             self.DIRECTION.setDirection(self.opening_keys[self.DIRECTION.getDirection()[:-1]]+self.VERTICAL_DIRECTION)
@@ -98,23 +64,4 @@ class DoorBlock(Block):
                 get_block_data(*self.up_nighbour).setState(self.STATE)
             elif self.VERTICAL_DIRECTION=="1":
                 get_block_data(*self.down_nighbour).setProperty(self.DIRECTION.getDirection()[:-1]+"0")
-                get_block_data(*self.down_nighbour).setState(self.STATE)
-            play_block_sound("oak_door_close", block_sound_volume)
-        entity.swing("right")
-        super().finallyPlace(entity, 0)
-    @Override
-    def onExplode(self, v):
-        self.breakOtherDoor()
-        super().onExplode(v)
-    @Override
-    def placeableBlockDuringInteraction(self, entity):
-        return False
-    @Override
-    def getCollisionShape(self):
-        self.COLLISION_SHAPE_MAP={
-            "south":AABB(-0.5, -0.5, -0.5, 0.5, 0.5, -0.3125, *self.MAP_POSITION),
-            "west":AABB(0.3125, -0.5, -0.5, 0.5, 0.5, 0.5, *self.MAP_POSITION),
-            "east":AABB(-0.5, -0.5, -0.5, -0.3125, 0.5, 0.5, *self.MAP_POSITION),
-            "north":AABB(-0.5, -0.5, 0.3125, 0.5, 0.5, 0.5, *self.MAP_POSITION)
-        }
-        return self.COLLISION_SHAPE_MAP[self.DIRECTION.getDirection()[:-1]]
+                get_block_data(*self.down_nighbour).setState(self.STATE)"""
