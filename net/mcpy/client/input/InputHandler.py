@@ -49,9 +49,14 @@ def playerUseMouse(window, button, action, mods):
 		if button == glfw.MOUSE_BUTTON_LEFT and action == glfw.PRESS:
 			px,py,pz,bx,by,bz=GameClient.attributes["local_player"].getTrackedPos(Minecraft.level)
 			pos=bx, by, bz
+			neighbors = [(bx - 1, by, bz), (bx + 1, by, bz),
+			             (bx, by - 1, bz), (bx, by + 1, bz),
+			             (bx, by, bz - 1), (bx, by, bz + 1)]
 			if Minecraft.level.getBlock(*pos)!=Blocks.AIR and Minecraft.level.getBlock(*pos)!=Blocks.VOID:
 				Minecraft.level.getBlock(*pos).onBreak(Minecraft.level)
 				Minecraft.level.setBlock(*pos, Blocks.AIR)
+				for x, y, z in neighbors:
+					Minecraft.level.update(x, y, z)
 				with Minecraft.level.lock:
 					Minecraft.level.dirty=True
 				GameTickThread.client_tick_event.set()

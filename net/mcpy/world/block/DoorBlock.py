@@ -1,6 +1,6 @@
 from net.mcpy.world.block import Blocks
 from net.mcpy.world.block.Block import Block
-from net.mcpy.world.block import PlaceResult
+from net.mcpy.world.block import BlockUpdateResult
 from net.mcpy.world import InteractionResult
 
 class DoorBlock(Block):
@@ -37,8 +37,8 @@ class DoorBlock(Block):
             self.up_part.up_neighbour=self.x, self.y + 2, self.z
             self.up_part.down_neighbour=self.pos
         else:
-            return PlaceResult.FAIL
-        return PlaceResult.SUCCESS
+            return BlockUpdateResult.FAIL
+        return BlockUpdateResult.SUCCESS
     def onBreak(self, level):
         if level.getBlock(*self.up_neighbour)==Blocks.OAK_DOOR:
             if level.getBlock(*self.up_neighbour).VERTICAL_DIRECTION=="1":

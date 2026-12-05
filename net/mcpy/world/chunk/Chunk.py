@@ -37,6 +37,13 @@ class Chunk:
 				self.blocks[block_key].setState(state_id, state)
 			if update:
 				self.dirty=True
+	def update(self, x, y, z, update, level):
+		with self.lock:
+			block_key=(x,y,z)
+			if block_key in self.blocks:
+				self.blocks[block_key].update(level)
+			if update:
+				self.dirty=True
 	@staticmethod
 	def parseBlockPos(x,y,z):
 		return x // 8, y // 16, z // 8

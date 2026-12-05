@@ -1,5 +1,5 @@
 from net.mcpy.world.block.Block import Block
-from net.mcpy.world.block import PlaceResult
+from net.mcpy.world.block import BlockUpdateResult
 
 class GlassPaneBlock(Block):
     def __init__(self, id):
@@ -9,4 +9,4 @@ class GlassPaneBlock(Block):
     def onPlace(self, px, py, pz, bx, by, bz, entity, level):
         directions = {"south": "z", "north": "z", "east": "x", "west": "x"}
         self.setState(self.state_id, directions[entity.getFacing()])
-        return PlaceResult.SUCCESS
+        return BlockUpdateResult.SUCCESS

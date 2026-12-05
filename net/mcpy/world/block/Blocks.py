@@ -5,6 +5,7 @@ from net.mcpy.world.block.AxisBlock import AxisBlock
 from net.mcpy.world.block.Block import Block
 from net.mcpy.world.block.CardinalableBlock import CardinalableBlock
 from net.mcpy.world.block.DoorBlock import DoorBlock
+from net.mcpy.world.block.FenceBlock import FenceBlock
 from net.mcpy.world.block.GlassPaneBlock import GlassPaneBlock
 
 
@@ -23,6 +24,7 @@ STONE=registerBlock(Block(Identifier(path="stone")))
 DIRT=registerBlock(Block(Identifier(path="dirt")))
 GRASS_BLOCK=registerBlock(Block(Identifier(path="grass_block")))
 OAK_DOOR=registerBlock(DoorBlock(Identifier(path="oak_door")))
+OAK_FENCE=registerBlock(FenceBlock(Identifier(path="oak_fence")))
 OAK_LEAVES=registerBlock(Block(Identifier(path="oak_leaves")))
 OAK_LOG=registerBlock(AxisBlock(Identifier(path="oak_log")))
 BLUE_STAINED_GLASS_BLOCK=registerBlock(Block(Identifier(path="blue_stained_glass_block")))

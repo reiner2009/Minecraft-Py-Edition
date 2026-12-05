@@ -74,3 +74,15 @@ class Level:
 			self.chunks[chunk_key].setBlockState(local_x, local_y, local_z, state_id, state, update)
 			if update:
 				self.updateNeighbourChunk(chunk_x, chunk_y, chunk_z, local_x, local_y, local_z)
+	def update(self, x, y, z, update=True):
+		with self.lock:
+			chunk_x, chunk_y, chunk_z=Chunk.parseBlockPos(x,y,z)
+			local_x=x % 8
+			local_y=y % 16
+			local_z=z % 8
+			chunk_key=(chunk_x, chunk_y, chunk_z)
+			if chunk_key not in self.chunks:
+				return
+			self.chunks[chunk_key].update(local_x, local_y, local_z, update, self)
+			if update:
+				self.updateNeighbourChunk(chunk_x, chunk_y, chunk_z, local_x, local_y, local_z)
