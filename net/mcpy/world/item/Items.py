@@ -21,7 +21,7 @@ GLASS_PANE = registerItem(BlockItem(Identifier(path="glass_pane"), Blocks.GLASS_
 GLASS_BLOCK = registerItem(BlockItem(Identifier(path="glass_block"), Blocks.GLASS_BLOCK))
 GRASS_BLOCK = registerItem(BlockItem(Identifier(path="grass_block"), Blocks.GRASS_BLOCK))
 OAK_DOOR=registerItem(BlockItem(Identifier(path="oak_door"), Blocks.OAK_DOOR))
-OAK_FENCE=registerItem(BlockItem(Identifier("oak_fence"), Blocks.OAK_FENCE))
+OAK_FENCE=registerItem(BlockItem(Identifier(path="oak_fence"), Blocks.OAK_FENCE))
 OAK_LEAVES = registerItem(BlockItem(Identifier(path="oak_leaves"), Blocks.OAK_LEAVES))
 OAK_LOG = registerItem(BlockItem(Identifier(path="oak_log"), Blocks.OAK_LOG))
 OAK_PLANKS = registerItem(BlockItem(Identifier(path="oak_planks"), Blocks.OAK_PLANKS))

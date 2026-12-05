@@ -8,6 +8,3 @@ def registerFeature(id, class_):
 	return class_
 
 TREE=registerFeature(Identifier(path="tree"), Tree)
-
-def trigger():
-	pass

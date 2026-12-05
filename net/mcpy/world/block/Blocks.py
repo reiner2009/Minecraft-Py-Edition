@@ -33,7 +33,4 @@ GLASS_BLOCK=registerBlock(Block(Identifier(path="glass_block")))
 OAK_PLANKS=registerBlock(Block(Identifier(path="oak_planks")))
 VOID=registerBlock(Block(Identifier(path="void")))
 
-def trigger():
-	pass
-
 	
