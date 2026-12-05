@@ -62,7 +62,7 @@ class ChunkRenderer:
 		loc_projection=glGetUniformLocation(block_shader, "projection")
 		loc_texture=glGetUniformLocation(block_shader, "texture")
 		loc_cutout=glGetUniformLocation(block_shader, "cutout")
-		glUniform1i(loc_cutout, int(self.block_render_type=="solide"))
+		glUniform1i(loc_cutout, 1)
 		glUniform1i(loc_texture, 0)
 		glUniformMatrix4fv(loc_model, 1, GL_FALSE, glm.value_ptr(model))
 		glUniformMatrix4fv(loc_view, 1, GL_FALSE, glm.value_ptr(view))

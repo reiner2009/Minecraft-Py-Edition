@@ -10,7 +10,7 @@ uniform bool cutout;
 
 void main(){
 	vec4 texColor = texture2D(texture, vTexCoord);
-	if (cutout && texColor.a < 0.5){
+	if (cutout && texColor.a < 0.01){
 		discard;
 	}
 	vec3 n = normalize(normal);

@@ -32,14 +32,13 @@ def init():
 def render():
 	global model, view, projection, count
 	updateView()
-	level_renderer.render(model, view, projection)
 	block_outline_renderer.render(model, view, projection)
+	level_renderer.render(model, view, projection)
 	glBindTexture(GL_TEXTURE_2D, GameClient.textures["hud_atlas"])
-	glDisable(GL_DEPTH_TEST)
 	hud_renderer.render()
 	glBindTexture(GL_TEXTURE_2D, GameClient.textures["block_atlas"])
 	hud_renderer.renderItems()
-	glEnable(GL_DEPTH_TEST)
+	glDepthMask(GL_TRUE)
 	glDisable(GL_BLEND)
 
 
