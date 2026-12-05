@@ -8,10 +8,6 @@ import random
 seed=random.randint(-(2**63), (2**63) - 1)
 
 level=generateWorld(seed)
-print(level.chunks)
 
 def init():
 	GameTickThread.tick_thread.start()
-	Blocks.trigger()
-	Items.trigger()
-	Features.trigger()

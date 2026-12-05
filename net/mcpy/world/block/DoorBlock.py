@@ -1,11 +1,13 @@
 from net.mcpy.world.block import Blocks
 from net.mcpy.world.block.Block import Block
+from net.mcpy.world.block import PlaceResult
+from net.mcpy.world import InteractionResult
 
 class DoorBlock(Block):
     def __init__(self, id):
         super().__init__(id)
-        self.up_nighbour=None
-        self.down_nighbour=None
+        self.up_neighbour=None
+        self.down_neighbour=None
         self.STATE="closed"
         self.state_id = "door_state"
         self.block_state = {self.state_id: "south0", "all": ["north0", "south0", "west0", "east0", "north1", "south1", "west1", "east1"]}
@@ -23,45 +25,46 @@ class DoorBlock(Block):
             "east":"north"
         }
     def onPlace(self, px,py,pz,bx,by,bz, entity, level):
+        self.setState(self.state_id, entity.getFacing()+"0")
         self.x, self.y, self.z=self.pos
-        self.up_nighbour = self.x, self.y + 1, self.z
-        self.down_nighbour = self.x, self.y - 1, self.z
-        print(level.getBlock(*self.up_nighbour).id.getAsString())
-        if level.getBlock(*self.up_nighbour)==Blocks.AIR:
-            level.setBlock(*self.up_nighbour, Blocks.OAK_DOOR)
-            self.up_part=level.getBlock(*self.up_nighbour)
+        self.up_neighbour = self.x, self.y + 1, self.z
+        self.down_neighbour = self.x, self.y - 1, self.z
+        if level.getBlock(*self.up_neighbour)==Blocks.AIR:
+            level.setBlock(*self.up_neighbour, Blocks.OAK_DOOR)
+            self.up_part=level.getBlock(*self.up_neighbour)
             self.up_part.setState(self.up_part.state_id, self.getState()[:-1]+"1")
             self.up_part.VERTICAL_DIRECTION="1"
+            self.up_part.up_neighbour=self.x, self.y + 2, self.z
+            self.up_part.down_neighbour=self.pos
         else:
-            level.setBlock(self.x, self.y, self.z, Blocks.AIR)
-    """def onBreak(self):
-        if get_block(*self.up_nighbour)=="oak_door":
-            if get_block_data(*self.up_nighbour).getVerticalDirection()=="1":
-                set_block(*self.up_nighbour, "air")
-        if get_block(*self.down_nighbour) == "oak_door":
-            if get_block_data(*self.down_nighbour).getVerticalDirection()=="0":
-                set_block(*self.down_nighbour, "air")"""
+            return PlaceResult.FAIL
+        return PlaceResult.SUCCESS
+    def onBreak(self, level):
+        if level.getBlock(*self.up_neighbour)==Blocks.OAK_DOOR:
+            if level.getBlock(*self.up_neighbour).VERTICAL_DIRECTION=="1":
+                level.setBlock(*self.up_neighbour, Blocks.AIR)
+        if level.getBlock(*self.down_neighbour) == Blocks.OAK_DOOR:
+            if level.getBlock(*self.down_neighbour).VERTICAL_DIRECTION=="0":
+                level.setBlock(*self.down_neighbour, Blocks.AIR)
     def placeableBlockDuringInteraction(self):
         return False
-    """def interact(self):
-        self.up_nighbour = self.MAP_POSITION[0], self.MAP_POSITION[1] + 1, self.MAP_POSITION[2]
-        self.down_nighbour = self.MAP_POSITION[0], self.MAP_POSITION[1] - 1, self.MAP_POSITION[2]
+    def interact(self, level):
         if self.STATE=="closed":
             self.STATE="open"
-            self.DIRECTION.setDirection(self.opening_keys[self.DIRECTION.getDirection()[:-1]]+self.VERTICAL_DIRECTION)
+            level.setBlockState(*self.pos, self.state_id, self.opening_keys[self.getState()[:-1]]+self.VERTICAL_DIRECTION)
             if self.VERTICAL_DIRECTION=="0":
-                get_block_data(*self.up_nighbour).setProperty(self.DIRECTION.getDirection()[:-1]+"1")
-                get_block_data(*self.up_nighbour).setState(self.STATE)
+                level.setBlockState(*self.up_neighbour, self.state_id, self.getState()[:-1]+"1")
+                level.getBlock(*self.up_neighbour).STATE="open"
             elif self.VERTICAL_DIRECTION=="1":
-                get_block_data(*self.down_nighbour).setProperty(self.DIRECTION.getDirection()[:-1]+"0")
-                get_block_data(*self.down_nighbour).setState(self.STATE)
-            play_block_sound("oak_door_open", block_sound_volume)
+                level.setBlockState(*self.down_neighbour, self.state_id, self.getState()[:-1]+"0")
+                level.getBlock(*self.down_neighbour).STATE="open"
         elif self.STATE=="open":
             self.STATE="closed"
-            self.DIRECTION.setDirection(self.closing_keys[self.DIRECTION.getDirection()[:-1]]+self.VERTICAL_DIRECTION)
+            level.setBlockState(*self.pos, self.state_id, self.closing_keys[self.getState()[:-1]]+self.VERTICAL_DIRECTION)
             if self.VERTICAL_DIRECTION=="0":
-                get_block_data(*self.up_nighbour).setProperty(self.DIRECTION.getDirection()[:-1]+"1")
-                get_block_data(*self.up_nighbour).setState(self.STATE)
+                level.setBlockState(*self.up_neighbour, self.state_id, self.getState()[:-1]+"1")
+                level.getBlock(*self.up_neighbour).STATE="closed"
             elif self.VERTICAL_DIRECTION=="1":
-                get_block_data(*self.down_nighbour).setProperty(self.DIRECTION.getDirection()[:-1]+"0")
-                get_block_data(*self.down_nighbour).setState(self.STATE)"""
+                level.setBlockState(*self.down_neighbour, self.state_id, self.getState()[:-1]+"0")
+                level.getBlock(*self.down_neighbour).STATE="closed"
+        return InteractionResult.SUCCESS

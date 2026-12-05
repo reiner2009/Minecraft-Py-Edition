@@ -50,6 +50,7 @@ def playerUseMouse(window, button, action, mods):
 			px,py,pz,bx,by,bz=GameClient.attributes["local_player"].getTrackedPos(Minecraft.level)
 			pos=bx, by, bz
 			if Minecraft.level.getBlock(*pos)!=Blocks.AIR and Minecraft.level.getBlock(*pos)!=Blocks.VOID:
+				Minecraft.level.getBlock(*pos).onBreak(Minecraft.level)
 				Minecraft.level.setBlock(*pos, Blocks.AIR)
 				with Minecraft.level.lock:
 					Minecraft.level.dirty=True
@@ -59,7 +60,7 @@ def playerUseMouse(window, button, action, mods):
 			x, y = glfw.get_cursor_pos(window)
 			item=InventoryItemRenderer.getItemAtPos(x,y)
 			if isinstance(item, Item):
-				HotbarItemRenderer.update(hotbar_selection_count, item)
+				HotbarItemRenderer.update(hotbar_selection_count % 9, item)
 
 def scrollCallback(window, x_offset, y_offset):
 	global hotbar_selection_count

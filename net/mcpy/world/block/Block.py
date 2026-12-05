@@ -1,4 +1,6 @@
 import copy
+from net.mcpy.world.block import PlaceResult
+from net.mcpy.world import InteractionResult
 
 class Block:
 	def __init__(self, id):
@@ -26,8 +28,10 @@ class Block:
 	def setState(self, state_type, state):
 		self.block_state[state_type]=state
 	def onPlace(self, px,py,pz,bx,by,bz, entity, level):
+		return PlaceResult.PASS
+	def onBreak(self, level):
 		pass
 	def placeableBlockDuringInteraction(self):
 		return True
-	def interact(self):
-		pass
+	def interact(self, level):
+		return InteractionResult.PASS

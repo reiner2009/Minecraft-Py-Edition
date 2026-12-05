@@ -1,4 +1,5 @@
 from net.mcpy.world.block.Block import Block
+from net.mcpy.world.block import PlaceResult
 
 class AxisBlock(Block):
 	def __init__(self, id):
@@ -12,3 +13,4 @@ class AxisBlock(Block):
 			self.setState("axis", "y")
 		if pz!=bz:
 			self.setState("axis", "z")
+		return PlaceResult.SUCCESS

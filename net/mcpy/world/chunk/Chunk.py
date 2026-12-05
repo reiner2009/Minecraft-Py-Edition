@@ -16,20 +16,27 @@ class Chunk:
 		return (self.x==other.x and self.y==other.y and self.z==other.z)
 	def __hash__(self):
 		return hash((self.x, self.y, self.z))
-	def getBlock(self, x,y,z):
+	def getBlock(self, x,y,z, map_x, map_y, map_z):
 		try:
 			return self.blocks[(x,y,z)]
 		except:
-			return Blocks.AIR.create(x,y,z)
-	def setBlock(self,x,y,z,block, update=False):
+			return Blocks.AIR.create(map_x,map_y,map_z)
+	def setBlock(self,x,y,z,map_x, map_y, map_z, block, update=False):
 		if isinstance(block, Block):
 			with self.lock:
 				if block.id.path!="air":
-					self.blocks[(x,y,z)]=block.create(x,y,z)
+					self.blocks[(x,y,z)]=block.create(map_x,map_y,map_z)
 				else:
 					self.blocks.pop((x,y,z),None)
 				if update:
 					self.dirty=True
+	def setBlockState(self, x, y, z, state_id, state, update):
+		with self.lock:
+			block_key=(x,y,z)
+			if block_key in self.blocks:
+				self.blocks[block_key].setState(state_id, state)
+			if update:
+				self.dirty=True
 	@staticmethod
 	def parseBlockPos(x,y,z):
 		return x // 8, y // 16, z // 8
