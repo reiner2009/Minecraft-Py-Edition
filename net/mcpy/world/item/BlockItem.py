@@ -17,8 +17,6 @@ class BlockItem(Item):
 				place_result = level.getBlock(*context.place_pos).onPlace(*context.place_pos, *context.break_pos, context.entity, context.level)
 				if place_result==PlaceResult.FAIL:
 					level.setBlock(*context.place_pos, Blocks.AIR)
-				with level.lock:
-					level.dirty = True
 				if place_result==PlaceResult.SUCCESS:
 					GameTickThread.client_tick_event.set()
 			else:
