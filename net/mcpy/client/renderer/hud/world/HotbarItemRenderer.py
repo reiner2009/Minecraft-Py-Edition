@@ -95,4 +95,4 @@ class HotbarItemRenderer:
             self.model = glm.rotate(self.model, glm.radians(45), glm.vec3(0, 1, 0))
             self.model = glm.translate(self.model, glm.vec3(-size / 2, -size / 2, -size / 2))
         else:
-            self.model = glm.translate(self.model, glm.vec3(cx - size / 1.5, cy - size / 1.5, cz))
+            self.model = glm.translate(self.model, glm.vec3(cx - size / 1.4, cy - size / 1.4, cz))
