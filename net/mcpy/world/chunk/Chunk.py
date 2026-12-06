@@ -1,5 +1,6 @@
 import net.mcpy.world.block.Blocks as Blocks
 from net.mcpy.world.block.Block import Block
+from net.mcpy.world.block import BlockUpdateResult
 import threading
 
 class Chunk:
@@ -41,9 +42,9 @@ class Chunk:
 		with self.lock:
 			block_key=(x,y,z)
 			if block_key in self.blocks:
-				self.blocks[block_key].update(level)
-			if update:
-				self.dirty=True
+				if update and self.blocks[block_key].update(level)==BlockUpdateResult.SUCCESS:
+					self.dirty=True
+					return BlockUpdateResult.SUCCESS
 	@staticmethod
 	def parseBlockPos(x,y,z):
 		return x // 8, y // 16, z // 8

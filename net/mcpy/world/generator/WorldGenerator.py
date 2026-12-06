@@ -53,7 +53,7 @@ def generateWorld(seed):
 			for y in range(-20, ay+1):
 				if not isSpaghettiCave(x, y, z, cave_noise_0, cave_noise_1) or y < -18:
 					if y < createRng(seed, "deepslate_height", x, 0, z).randint(0, 3):
-						level.setBlock(x,y,z, Blocks.DEPPSLATE)
+						level.setBlock(x,y,z, Blocks.DEEPSLATE)
 					else:
 						level.setBlock(x,y,z, Blocks.STONE)
 			if not isSpaghettiCave(x, ay+1, z, cave_noise_0, cave_noise_1):

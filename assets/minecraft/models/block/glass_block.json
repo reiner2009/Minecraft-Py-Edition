@@ -1,0 +1,11 @@
+{
+  "type":"custom_model",
+  "elements": {
+    "glass": {
+      "textures": ["glass_block", "glass_block", "glass_block", "glass_block", "glass_block", "glass_block"],
+      "vertices": [0,0,0,1,1,1],
+      "not_cullable": [["minecraft:glass_block"], ["minecraft:glass_block"], ["minecraft:glass_block"], ["minecraft:glass_block"], ["minecraft:glass_block"], ["minecraft:glass_block"]],
+      "custom_uv": [false,false,false,false,false,false]
+    }
+  }
+}

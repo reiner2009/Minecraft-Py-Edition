@@ -1,14 +1,13 @@
-from net.minecraft.world.block import*
-from net.minecraft.world.block.Block import Block
+from net.mcpy.world.block.Block import Block
 
 class TrapdoorBlock(Block):
-    def __init__(self, NAME):
-        super().__init__(NAME)
-        self.STATE=TrapdoorSetProperty()
+    def __init__(self, id):
+        super().__init__(id)
         self.FACING="south"
         self.VERTICAL_DIRECTION="down"
-    @Override
-    def setPropertyByPlayer(self, entity):
+        self.state_id="trapdoor_set"
+        self.block_state = {self.state_id: "down", "all": ["down", "upe", "north", "south", "east", "west"]}
+    """def onPlace(self, entity):
         if -90 < entity.get_entity_facing()[1] < 0:
             self.STATE.setState("up")
             self.VERTICAL_DIRECTION="up"
@@ -16,7 +15,6 @@ class TrapdoorBlock(Block):
             self.STATE.setState("down")
             self.VERTICAL_DIRECTION="down"
         self.FACING=entity.get_cardinal_direction_facing()
-    @Override
     def onInteraction(self, entity, block_sound_volume):
         if self.STATE.getState()=="up" or self.STATE.getState()=="down":
             self.STATE.setState(self.FACING)
@@ -25,32 +23,6 @@ class TrapdoorBlock(Block):
             self.STATE.setState(self.VERTICAL_DIRECTION)
             play_block_sound("oak_trapdoor_close", block_sound_volume)
         entity.swing("right")
-        super().finallyPlace(entity, 0)
-    @Override
-    def placeableBlockDuringInteraction(self, entity):
+        super().finallyPlace(entity, 0)"""
+    def placeableBlockDuringInteraction(self):
         return False
-    @Override
-    def getProperty(self, entity=None):
-        if entity:
-            self.setPropertyByPlayer(entity)
-        return self.STATE.getState()
-    @Override
-    def getDefaultProperty(self):
-        return "down"
-    @Override
-    def getProperties(self):
-        return self.STATE.getStateKeys()
-    @Override
-    def getVoxelShape(self):
-        return self.getCollisionShape()
-    @Override
-    def getCollisionShape(self):
-        self.COLLISION_SHAPE_MAP={
-            "north":AABB(-0.5, -0.5, -0.5, 0.5, 0.5, -0.3125, *self.MAP_POSITION),
-            "east":AABB(0.3125, -0.5, -0.5, 0.5, 0.5, 0.5, *self.MAP_POSITION),
-            "west":AABB(-0.5, -0.5, -0.5, -0.3125, 0.5, 0.5, *self.MAP_POSITION),
-            "south":AABB(-0.5, -0.5, 0.3125, 0.5, 0.5, 0.5, *self.MAP_POSITION),
-            "up":AABB(-0.5, 0.3125, -0.5, 0.5, 0.5, 0.5, *self.MAP_POSITION),
-            "down":AABB(-0.5, -0.5, -0.5, 0.5, -0.3125, 0.5, *self.MAP_POSITION)
-        }
-        return self.COLLISION_SHAPE_MAP[self.STATE.getState()]

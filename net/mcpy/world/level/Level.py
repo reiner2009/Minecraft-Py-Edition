@@ -1,5 +1,6 @@
 from net.mcpy.world.chunk.Chunk import Chunk
-import net.mcpy.world.block.Blocks as Blocks
+from net.mcpy.world.block import Blocks
+from net.mcpy.world.block import BlockUpdateResult
 import threading
 
 class Level:
@@ -83,6 +84,5 @@ class Level:
 			chunk_key=(chunk_x, chunk_y, chunk_z)
 			if chunk_key not in self.chunks:
 				return
-			self.chunks[chunk_key].update(local_x, local_y, local_z, update, self)
-			if update:
+			if update and self.chunks[chunk_key].update(local_x, local_y, local_z, update, self)==BlockUpdateResult.SUCCESS:
 				self.updateNeighbourChunk(chunk_x, chunk_y, chunk_z, local_x, local_y, local_z)

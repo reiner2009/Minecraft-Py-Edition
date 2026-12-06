@@ -28,7 +28,7 @@ def getVertices(x,y,z, block, level, size_x=1, size_y=1, size_z=1, culling=True)
 	neighbors=[(x,y-1,z),(x,y+1,z),(x-1,y,z),(x+1,y,z),(x,y,z-1),(x,y,z+1)]
 	if model["type"]=="full_cube":
 		for face in range(6):
-			if (getattr(level, "getBlock", lambda *args, **kwargs: Blocks.AIR)(*neighbors[face]).id.getAsString() in render_data["cutout"] or (level.getBlock(*neighbors[face]).id.getAsString() in render_data["translucent"] and block.id.getAsString() not in render_data["translucent"])) or not culling:
+			if (getattr(level, "getBlock", lambda *args, **kwargs: Blocks.AIR)(*neighbors[face]).id.getAsString() in render_data["cutout"] or (level.getBlock(*neighbors[face]).id.getAsString() in render_data["translucent"])) or not culling:
 				texture=model["textures"][face]
 				u0=uv[texture][0]/width
 				u1=(uv[texture][0]+1)/width

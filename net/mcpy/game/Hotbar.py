@@ -2,7 +2,7 @@ import net.mcpy.world.item.Items as Items
 
 hotbar=[
 	Items.SWORD,
-	Items.DEPPSLATE,
+	Items.DEEPSLATE,
 	Items.STONE,
 	Items.DIRT,
 	Items.GRASS_BLOCK,
