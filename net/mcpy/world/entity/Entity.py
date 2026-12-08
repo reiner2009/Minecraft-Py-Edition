@@ -1,5 +1,4 @@
-import importlib
-
+import math
 
 class Entity:
 	def __init__(self, x=0, y=0, z=0, pitch=0, yaw=0):
@@ -28,3 +27,17 @@ class Entity:
 		self.x=x
 		self.y=y
 		self.z=z
+	def getFacing(self):
+		directions = ["south", "east", "north", "west"]
+		index = round(self.yaw / 90) % 4
+		return directions[index]
+	def getLookDirection(self, ran):
+		dx = self.x + (math.sin(math.radians(self.yaw)) * math.cos(math.radians(self.pitch))) * ran
+		dy = self.y + (math.sin(math.radians(self.pitch))) * ran
+		dz = self.z + (math.cos(math.radians(self.yaw)) * math.cos(math.radians(self.pitch))) * ran
+		return dx, dy, dz
+	def getLookDirectionVector(self):
+		dx = (math.sin(math.radians(self.yaw)) * math.cos(math.radians(self.pitch)))
+		dy = (math.sin(math.radians(self.pitch)))
+		dz = (math.cos(math.radians(self.yaw)) * math.cos(math.radians(self.pitch)))
+		return dx, dy, dz

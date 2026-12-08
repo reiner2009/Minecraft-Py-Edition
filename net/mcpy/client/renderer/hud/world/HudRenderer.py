@@ -102,14 +102,15 @@ class HUDRenderer:
         glBufferData(GL_ARRAY_BUFFER, self.vertices.nbytes, self.vertices, GL_DYNAMIC_DRAW)
         glBindBuffer(GL_ARRAY_BUFFER, 0)
     def render(self):
-        previous_shader = glGetIntegerv(GL_CURRENT_PROGRAM)
-        glUseProgram(hud_shader)
-        glActiveTexture(GL_TEXTURE0)
-        loc_texture = glGetUniformLocation(hud_shader, "texture")
-        glUniform1i(loc_texture, 0)
-        self.bind()
-        glDrawArrays(GL_TRIANGLES, 0, self.vertex_count)
-        glUseProgram(previous_shader)
+        if GameStates.HUD_VISIBLE:
+            previous_shader = glGetIntegerv(GL_CURRENT_PROGRAM)
+            glUseProgram(hud_shader)
+            glActiveTexture(GL_TEXTURE0)
+            loc_texture = glGetUniformLocation(hud_shader, "texture")
+            glUniform1i(loc_texture, 0)
+            self.bind()
+            glDrawArrays(GL_TRIANGLES, 0, self.vertex_count)
+            glUseProgram(previous_shader)
     def update(self, hotbar_selection_pos):
         self.vertex_array = getVertices(hotbar_selection_pos)
         self.new_vertices = np.array(self.vertex_array, dtype=np.float32)
@@ -125,6 +126,7 @@ class HUDRenderer:
         glVertexAttribPointer(uv, 2, GL_FLOAT, GL_FALSE,16, ctypes.c_void_p(8))
         glEnableVertexAttribArray(uv)
     def renderItems(self):
-        HotbarItemRenderer.render()
+        if GameStates.HUD_VISIBLE:
+            HotbarItemRenderer.render()
         if GameStates.INVENTORY_OPEN:
             inventory_renderer.render()

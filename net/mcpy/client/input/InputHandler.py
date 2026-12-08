@@ -88,6 +88,8 @@ def keyCallback(window, key, scancode, action, mods):
 		if key==glfw.KEY_ESCAPE and action==glfw.PRESS:
 			GameStates.WORLD_INTERACTION_BLOCKED=False
 			GameStates.INVENTORY_OPEN=False
+	if key==glfw.KEY_F1 and action==glfw.PRESS:
+		GameStates.HUD_VISIBLE= not GameStates.HUD_VISIBLE
 
 def handleInput():
 	global w_pressed, a_pressed, s_pressed, d_pressed, space_pressed, left_shift_pressed, ctrl_pressed, first_mouse, last_x, last_y

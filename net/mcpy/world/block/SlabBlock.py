@@ -1,3 +1,4 @@
+from net.mcpy.world.block import BlockUpdateResult
 from net.mcpy.world.block.Block import Block
 
 class SlabBlock(Block):
@@ -5,8 +6,9 @@ class SlabBlock(Block):
         super().__init__(id)
         self.state_id="slab_set"
         self.block_state={self.state_id:"down", "all":["up", "down"]}
-    """def onPlace(self, entity):
-        if -90 < entity.get_entity_facing()[1] < 0:
-            self.VERICAL_POS.setVerticalPos("up")
-        if 0 < entity.get_entity_facing()[1] < 90:
-            self.VERICAL_POS.setVerticalPos("down")"""
+    def onPlace(self, px,py,pz,bx,by,bz, entity, level):
+        if -90 < entity.pitch < 0:
+            self.setState(self.state_id, "down")
+        if 0 < entity.pitch < 90:
+            self.setState(self.state_id, "up")
+        return BlockUpdateResult.SUCCESS

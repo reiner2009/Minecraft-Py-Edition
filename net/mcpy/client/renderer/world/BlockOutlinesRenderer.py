@@ -7,6 +7,8 @@ import numpy as np
 import ctypes
 import glm
 
+from net.mcpy.game import GameStates
+
 line_shader=None
 position=None
 
@@ -64,7 +66,7 @@ class BlockOutlinesRenderer:
 		glLineWidth(3)
 	def render(self, model, view, projection):
 		self.updateVbo()
-		if Minecraft.level.getBlock(*self.pos)!=Blocks.AIR and Minecraft.level.getBlock(*self.pos)!=Blocks.VOID:
+		if Minecraft.level.getBlock(*self.pos)!=Blocks.AIR and Minecraft.level.getBlock(*self.pos)!=Blocks.VOID and GameStates.HUD_VISIBLE:
 			previous_shader=glGetIntegerv(GL_CURRENT_PROGRAM)
 			glUseProgram(line_shader)
 			loc_model=glGetUniformLocation(line_shader, "model")

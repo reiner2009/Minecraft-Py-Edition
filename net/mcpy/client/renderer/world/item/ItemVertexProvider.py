@@ -4,7 +4,11 @@ from net.mcpy.client.renderer.world.ModelVertexProvider import getNX, getNY, get
 
 vertices=[]
 
+uv0, uv1, uv2, uv3=None, None, None, None
+
+
 def getByModel(model, face_arrays, x, y, z, size_x, size_y, size_z):
+	global uv0, uv1, uv2, uv3
 	if model["type"]=="full_cube":
 		for face in range(6):
 			texture=model["textures"][face]
@@ -12,7 +16,11 @@ def getByModel(model, face_arrays, x, y, z, size_x, size_y, size_z):
 			u1=(uv[texture][0]+1)/width
 			v0=uv[texture][1]/height
 			v1=(uv[texture][1]+1)/height
-			for num in face_arrays[face](u0,u1,v0,v1, x_offset=x, y_offset=y, z_offset=z, size_x=size_x, size_y=size_y, size_z=size_z):
+			uv0 = (u0, v0)
+			uv1 = (u0, v1)
+			uv2 = (u1, v1)
+			uv3 = (u1, v0)
+			for num in face_arrays[face](uv0, uv1, uv2, uv3, x_offset=x, y_offset=y, z_offset=z, size_x=size_x, size_y=size_y, size_z=size_z):
 				vertices.append(num)
 	if model["type"]=="generated":
 		texture=model["texture"]
@@ -20,7 +28,11 @@ def getByModel(model, face_arrays, x, y, z, size_x, size_y, size_z):
 		u1=(uv[texture][0]+1)/width
 		v0=uv[texture][1]/height
 		v1=(uv[texture][1]+1)/height
-		for num in face_arrays[5](u0,u1,v0,v1, x_offset=x, y_offset=y, z_offset=z, size_x=size_x*1.5, size_y=size_y*1.5, size_z=size_z*1.5):
+		uv0 = (u0, v0)
+		uv1 = (u0, v1)
+		uv2 = (u1, v1)
+		uv3 = (u1, v0)
+		for num in face_arrays[5](uv0, uv1, uv2, uv3, x_offset=x, y_offset=y, z_offset=z, size_x=size_x*1.5, size_y=size_y*1.5, size_z=size_z*1.5):
 			vertices.append(num)
 	if model["type"]=="custom_model":
 		for element in model["elements"].values():
@@ -29,18 +41,21 @@ def getByModel(model, face_arrays, x, y, z, size_x, size_y, size_z):
 			model_vertices=element["vertices"]
 			for face in range(6):
 				texture=model_texture_names[face]
-				if model_custom_uv[face]==False:
-					u0=uv[texture][0]/width
-					u1=(uv[texture][0]+1)/width
-					v0=uv[texture][1]/height
-					v1=(uv[texture][1]+1)/height
-				else:
-					u0=model_custom_uv[face][0][0]/width
-					v0=model_custom_uv[face][0][1]/height
-					u1=model_custom_uv[face][1][0]/width
-					v1=model_custom_uv[face][1][1]/height
+				u0 = uv[texture][0] / width
+				u1 = (uv[texture][0] + 1) / width
+				v0 = uv[texture][1] / height
+				v1 = (uv[texture][1] + 1) / height
+				uv0 = (u0 / width, v0 / height)
+				uv1 = (u0 / width, v1 / height)
+				uv2 = (u1 / width, v1 / height)
+				uv3 = (u1 / width, v0 / height)
+				if model_custom_uv[face]:
+					uv0 = (model_custom_uv[face][0][0] / width + u0, model_custom_uv[face][0][1] / height + v0)
+					uv1 = (model_custom_uv[face][1][0] / width + u0, model_custom_uv[face][1][1] / height + v0)
+					uv2 = (model_custom_uv[face][2][0] / width + u0, model_custom_uv[face][2][1] / height + v0)
+					uv3 = (model_custom_uv[face][3][0] / width + u0, model_custom_uv[face][3][1] / height + v0)
 				x0,y0,z0,x1,y1,z1=model_vertices
-				for num in face_arrays[face](u0,u1,v0,v1, x0,y0,z0,x1,y1,z1, x, y, z, size_x=size_x, size_y=size_y, size_z=size_z):
+				for num in face_arrays[face](uv0, uv1, uv2, uv3, x0,y0,z0,x1,y1,z1, x, y, z, size_x=size_x, size_y=size_y, size_z=size_z):
 					vertices.append(num)
 	return vertices
 

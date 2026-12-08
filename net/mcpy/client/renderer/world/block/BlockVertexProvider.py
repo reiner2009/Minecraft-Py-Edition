@@ -19,9 +19,11 @@ def checkCulling(data, neighbor, level):
 	else:
 		return False
 
+uv0, uv1, uv2, uv3=None, None, None, None
+
 
 def getVertices(x,y,z, block, level, size_x=1, size_y=1, size_z=1, culling=True):
-	global vertices
+	global vertices, uv0, uv1, uv2, uv3
 	vertices=[]
 	model=models[block.id.getAsString()+block.getState()]
 	face_arrays=[getNY, getPY, getNX, getPX, getNZ, getPZ]
@@ -34,7 +36,11 @@ def getVertices(x,y,z, block, level, size_x=1, size_y=1, size_z=1, culling=True)
 				u1=(uv[texture][0]+1)/width
 				v0=uv[texture][1]/height
 				v1=(uv[texture][1]+1)/height
-				for num in face_arrays[face](u0,u1,v0,v1, x_offset=x, y_offset=y, z_offset=z, size_x=size_x, size_y=size_y, size_z=size_z):
+				uv0 = (u0, v0)
+				uv1 = (u0, v1)
+				uv2 = (u1, v1)
+				uv3 = (u1, v0)
+				for num in face_arrays[face](uv0, uv1, uv2, uv3, x_offset=x, y_offset=y, z_offset=z, size_x=size_x, size_y=size_y, size_z=size_z):
 					vertices.append(num)
 	else:
 		for element in model["elements"].values():
@@ -44,18 +50,21 @@ def getVertices(x,y,z, block, level, size_x=1, size_y=1, size_z=1, culling=True)
 			not_cullable=element["not_cullable"]
 			for face in range(6):
 				if (getattr(level, "getBlock", lambda *args, **kwargs: Blocks.AIR)(*neighbors[face]).id.getAsString() in render_data["cutout"] or (level.getBlock(*neighbors[face]).id.getAsString() in render_data["translucent"] and block.id.getAsString() not in render_data["translucent"])) or not culling or checkCulling(not_cullable[face], neighbors[face], level):
-					texture=model_texture_names[face]
-					if model_custom_uv[face]==False:
-						u0=uv[texture][0]/width
-						u1=(uv[texture][0]+1)/width
-						v0=uv[texture][1]/height
-						v1=(uv[texture][1]+1)/height
-					else:
-						u0=model_custom_uv[face][0][0]/width
-						v0=model_custom_uv[face][0][1]/height
-						u1=model_custom_uv[face][1][0]/width
-						v1=model_custom_uv[face][1][1]/height
+					texture = model_texture_names[face]
+					u0 = uv[texture][0] / width
+					u1 = (uv[texture][0] + 1) / width
+					v0 = uv[texture][1] / height
+					v1 = (uv[texture][1] + 1) / height
+					uv0 = (u0 / width, v0 / height)
+					uv1 = (u0 / width, v1 / height)
+					uv2 = (u1 / width, v1 / height)
+					uv3 = (u1 / width, v0 / height)
+					if model_custom_uv[face]:
+						uv0 = (model_custom_uv[face][0][0] / width + u0, model_custom_uv[face][0][1] / height + v0)
+						uv1 = (model_custom_uv[face][1][0] / width + u0, model_custom_uv[face][1][1] / height + v0)
+						uv2 = (model_custom_uv[face][2][0] / width + u0, model_custom_uv[face][2][1] / height + v0)
+						uv3 = (model_custom_uv[face][3][0] / width + u0, model_custom_uv[face][3][1] / height + v0)
 					x0,y0,z0,x1,y1,z1=model_vertices
-					for num in face_arrays[face](u0,u1,v0,v1, x0,y0,z0,x1,y1,z1, x, y, z, size_x=size_x, size_y=size_y, size_z=size_z):
+					for num in face_arrays[face](uv0, uv1, uv2, uv3, x0,y0,z0,x1,y1,z1, x, y, z, size_x=size_x, size_y=size_y, size_z=size_z):
 						vertices.append(num)
 	return vertices
