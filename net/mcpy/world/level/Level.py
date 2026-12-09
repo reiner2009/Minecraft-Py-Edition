@@ -2,6 +2,7 @@ from net.mcpy.world.chunk.Chunk import Chunk
 from net.mcpy.world.block import Blocks
 from net.mcpy.world.block import BlockUpdateResult
 import threading
+import math
 
 class Level:
 	def __init__(self):
@@ -86,3 +87,11 @@ class Level:
 				return
 			if update and self.chunks[chunk_key].update(local_x, local_y, local_z, update, self)==BlockUpdateResult.SUCCESS:
 				self.updateNeighbourChunk(chunk_x, chunk_y, chunk_z, local_x, local_y, local_z)
+	def explode(self, x, y, z, radius):
+		for ran in range(radius):
+			for yaw in range(18):
+				for pitch in range(18):
+					tx = x + (math.sin(math.radians(yaw*20)) * math.cos(math.radians(pitch*10))) * ran
+					ty = y + (math.sin(math.radians(pitch*20))) * ran
+					tz = z + (math.cos(math.radians(yaw*20)) * math.cos(math.radians(pitch*10))) * ran
+					self.setBlock(round(tx), round(ty), round(tz), Blocks.AIR)

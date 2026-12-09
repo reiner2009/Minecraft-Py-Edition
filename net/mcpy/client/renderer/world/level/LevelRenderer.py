@@ -21,7 +21,7 @@ class LevelRenderer:
 				chunk_renderer.dirty=True
 		else:
 			for chunk_renderer in self.chunk_renderers[(chunk.x, chunk.y, chunk.z)]:
-				chunk_renderer.dirty=True	 
+				chunk_renderer.dirty=True
 	def render(self, model, view, projection):
 		with self.lock:
 			if self.dirty_chunks:
@@ -30,10 +30,12 @@ class LevelRenderer:
 				self.dirty_chunks={}
 				from net.mcpy.game import GameTickThread
 				GameTickThread.client_tick_event.set()
+		glUseProgram(ChunkRendererModule.block_shader)
+		ChunkRendererModule.render(model, view, projection)
 		for chunk_renderer in self.chunk_renderers.values():
-			chunk_renderer[0].render(model, view, projection)
+			chunk_renderer[0].render()
 		for chunk_renderer in self.chunk_renderers.values():
 			glEnable(GL_BLEND)
 			glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA)
 			glDepthMask(GL_FALSE)
-			chunk_renderer[1].render(model, view, projection)
+			chunk_renderer[1].render()

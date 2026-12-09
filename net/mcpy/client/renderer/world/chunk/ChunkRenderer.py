@@ -18,6 +18,8 @@ block_shader=None
 
 render_data=json.load(open(FileLoader.getFromModOrFrozen("assets/minecraft/render/render_data.json")))
 
+loc_view,loc_projection,loc_texture,loc_cutout, loc_model=None, None, None, None, None
+
 def getRenderData(block):
 	block_id=block.id.getAsString()
 	if block_id in render_data["cutout"]:
@@ -28,7 +30,7 @@ def getRenderData(block):
 		return "solide"
 
 def init():
-	global block_shader, width, height, position
+	global block_shader, width, height, position, loc_view,loc_projection,loc_texture,loc_cutout, loc_model
 	block_shader=ShaderCompiler(
 		"assets/minecraft/shader/block.vert",
 		"assets/minecraft/shader/block.frag"
@@ -36,6 +38,18 @@ def init():
 	width=GameClient.attributes["resolution"][0]
 	height=GameClient.attributes["resolution"][1]
 	position=glGetAttribLocation(block_shader, "position")
+	loc_model=glGetUniformLocation(block_shader, "model")
+	loc_view=glGetUniformLocation(block_shader, "view")
+	loc_projection=glGetUniformLocation(block_shader, "projection")
+	loc_texture=glGetUniformLocation(block_shader, "texture")
+	loc_cutout=glGetUniformLocation(block_shader, "cutout")
+
+def render(model, view, projection):
+	glUniform1i(loc_cutout, 1)
+	glUniform1i(loc_texture, 0)
+	glUniformMatrix4fv(loc_model, 1, GL_FALSE, glm.value_ptr(model))
+	glUniformMatrix4fv(loc_view, 1, GL_FALSE, glm.value_ptr(view))
+	glUniformMatrix4fv(loc_projection, 1, GL_FALSE, glm.value_ptr(projection))
 
 class ChunkRenderer:
 	def __init__(self, block_render_type, chunk):
@@ -54,24 +68,13 @@ class ChunkRenderer:
 		glBindBuffer(GL_ARRAY_BUFFER, self.vbo)
 		glBufferData(GL_ARRAY_BUFFER, self.vertices.nbytes, self.vertices, GL_DYNAMIC_DRAW)
 		glBindBuffer(GL_ARRAY_BUFFER, 0)
-	def render(self, model, view, projection):
-		glUseProgram(block_shader)
-		glActiveTexture(GL_TEXTURE0)
-		loc_model=glGetUniformLocation(block_shader, "model")
-		loc_view=glGetUniformLocation(block_shader, "view")
-		loc_projection=glGetUniformLocation(block_shader, "projection")
-		loc_texture=glGetUniformLocation(block_shader, "texture")
-		loc_cutout=glGetUniformLocation(block_shader, "cutout")
-		glUniform1i(loc_cutout, 1)
-		glUniform1i(loc_texture, 0)
-		glUniformMatrix4fv(loc_model, 1, GL_FALSE, glm.value_ptr(model))
-		glUniformMatrix4fv(loc_view, 1, GL_FALSE, glm.value_ptr(view))
-		glUniformMatrix4fv(loc_projection, 1, GL_FALSE, glm.value_ptr(projection))
-		self.bind()
-		glDrawArrays(GL_TRIANGLES, 0, self.vertex_count)
+	def render(self):
 		if self.vbodirty:
 			self.updateVbo()
 			self.vbodirty=False
+		if self.vertex_count > 0:
+			self.bind()
+			glDrawArrays(GL_TRIANGLES, 0, self.vertex_count)
 	def updateVertices(self, set_dirty=True):
 		global level
 		with self.mesh_lock:
