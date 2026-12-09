@@ -12,13 +12,15 @@ hud_shader = None
 inventory_renderer=None
 position = None
 uv = None
+loc_texture=None
 
 def init():
-    global hud_shader, position, uv, inventory_renderer
+    global hud_shader, position, uv, inventory_renderer, loc_texture
     hud_shader = ShaderCompiler(
         "assets/minecraft/shader/hud.vert",
         "assets/minecraft/shader/hud.frag"
     ).createShaderProgram()
+    loc_texture = glGetUniformLocation(hud_shader, "texture")
     position = glGetAttribLocation(hud_shader, "position")
     uv = glGetAttribLocation(hud_shader, "uv")
     HotbarItemRenderer.init()
@@ -99,23 +101,19 @@ class HUDRenderer:
         self.vertex_count = len(self.vertices) // 4
         self.vbo = glGenBuffers(1)
         glBindBuffer(GL_ARRAY_BUFFER, self.vbo)
-        glBufferData(GL_ARRAY_BUFFER, self.vertices.nbytes, self.vertices, GL_DYNAMIC_DRAW)
+        glBufferData(GL_ARRAY_BUFFER, self.vertices.nbytes, self.vertices, GL_STATIC_DRAW)
         glBindBuffer(GL_ARRAY_BUFFER, 0)
     def render(self):
         if GameStates.HUD_VISIBLE:
-            previous_shader = glGetIntegerv(GL_CURRENT_PROGRAM)
             glUseProgram(hud_shader)
-            glActiveTexture(GL_TEXTURE0)
-            loc_texture = glGetUniformLocation(hud_shader, "texture")
             glUniform1i(loc_texture, 0)
             self.bind()
             glDrawArrays(GL_TRIANGLES, 0, self.vertex_count)
-            glUseProgram(previous_shader)
     def update(self, hotbar_selection_pos):
         self.vertex_array = getVertices(hotbar_selection_pos)
         self.new_vertices = np.array(self.vertex_array, dtype=np.float32)
         glBindBuffer(GL_ARRAY_BUFFER, self.vbo)
-        glBufferData(GL_ARRAY_BUFFER, self.vertices.nbytes, self.new_vertices, GL_DYNAMIC_DRAW)
+        glBufferData(GL_ARRAY_BUFFER, self.vertices.nbytes, self.new_vertices, GL_STATIC_DRAW)
         glBindBuffer(GL_ARRAY_BUFFER, 0)
         self.vertices=self.new_vertices
         self.new_vertices=[]

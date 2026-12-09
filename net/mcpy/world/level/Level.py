@@ -91,7 +91,7 @@ class Level:
 		for ran in range(radius):
 			for yaw in range(18):
 				for pitch in range(18):
-					tx = x + (math.sin(math.radians(yaw*20)) * math.cos(math.radians(pitch*10))) * ran
+					tx = x + (math.sin(math.radians(yaw*20)) * math.cos(math.radians(pitch*20))) * ran
 					ty = y + (math.sin(math.radians(pitch*20))) * ran
-					tz = z + (math.cos(math.radians(yaw*20)) * math.cos(math.radians(pitch*10))) * ran
+					tz = z + (math.cos(math.radians(yaw*20)) * math.cos(math.radians(pitch*20))) * ran
 					self.setBlock(round(tx), round(ty), round(tz), Blocks.AIR)

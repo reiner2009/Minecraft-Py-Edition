@@ -11,17 +11,22 @@ import glm
 
 item_renderers=[]
 item_shader=None
+loc_model, loc_projection, loc_texture=None, None, None
 
 def init():
-    global item_renderers, item_shader
+    global item_renderers, item_shader, loc_model, loc_projection, loc_texture
     item_shader = ShaderCompiler(
         "assets/minecraft/shader/item.vert",
         "assets/minecraft/shader/item.frag"
     ).createShaderProgram()
+    loc_model=glGetUniformLocation(item_shader, "model")
+    loc_projection=glGetUniformLocation(item_shader, "projection")
+    loc_texture=glGetUniformLocation(item_shader, "texture")
     for i in range(9):
         item_renderers.append(HotbarItemRenderer(Hotbar.hotbar, i))
 
 def render():
+	glUseProgram(item_shader)
 	for item in item_renderers:
 		item.render()
 
@@ -50,25 +55,18 @@ class HotbarItemRenderer:
         self.position = glGetAttribLocation(item_shader, "position")
         self.aUv = glGetAttribLocation(item_shader, "texCoord")
     def render(self):
-        previous_shader = glGetIntegerv(GL_CURRENT_PROGRAM)
-        glUseProgram(item_shader)
-        glActiveTexture(GL_TEXTURE0)
-        loc_model=glGetUniformLocation(item_shader, "model")
-        loc_projection=glGetUniformLocation(item_shader, "projection")
-        loc_texture=glGetUniformLocation(item_shader, "texture")
         glUniform1i(loc_texture, 0)
         glUniformMatrix4fv(loc_model, 1, GL_FALSE, glm.value_ptr(self.model))
         glUniformMatrix4fv(loc_projection, 1, GL_FALSE, glm.value_ptr(self.projection))
         self.bind()
         glDrawArrays(GL_TRIANGLES, 0, self.vertex_count)
-        glUseProgram(previous_shader)
     def update(self, hotbar, count):
         self.vertex_array = getVertices(hotbar[count])
         self.vertices = np.array(self.vertex_array, dtype=np.float32)
         self.vertex_count = len(self.vertices) // 8
         self.new_vertices = np.array(self.vertex_array, dtype=np.float32)
         glBindBuffer(GL_ARRAY_BUFFER, self.vbo)
-        glBufferData(GL_ARRAY_BUFFER, self.new_vertices.nbytes, self.new_vertices, GL_DYNAMIC_DRAW)
+        glBufferData(GL_ARRAY_BUFFER, self.new_vertices.nbytes, self.new_vertices, GL_STATIC_DRAW)
         self.vertices=self.new_vertices
         self.new_vertices=[]
         glBindBuffer(GL_ARRAY_BUFFER, 0)

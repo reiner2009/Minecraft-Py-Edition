@@ -11,18 +11,24 @@ import glm
 item_renderers=[]
 item_shader=None
 items={}
+loc_model, loc_projection, loc_texture=None, None, None
 
 
 def init():
-    global item_renderers, item_shader
+    global item_renderers, item_shader, loc_model, loc_projection, loc_texture
     item_shader = ShaderCompiler(
         "assets/minecraft/shader/item.vert",
         "assets/minecraft/shader/item.frag"
     ).createShaderProgram()
+    loc_model=glGetUniformLocation(item_shader, "model")
+    loc_projection=glGetUniformLocation(item_shader, "projection")
+    loc_texture=glGetUniformLocation(item_shader, "texture")
     for i in range(len(Inventory.inventory)):
         item_renderers.append(InventoryItemRenderer(Inventory.inventory, i))
+        
 
 def render():
+	glUseProgram(item_shader)
 	for item in item_renderers:
 		item.render()
 
@@ -82,18 +88,11 @@ class InventoryItemRenderer:
         self.position = glGetAttribLocation(item_shader, "position")
         self.aUv = glGetAttribLocation(item_shader, "texCoord")
     def render(self):
-        previous_shader = glGetIntegerv(GL_CURRENT_PROGRAM)
-        glUseProgram(item_shader)
-        glActiveTexture(GL_TEXTURE0)
-        loc_model=glGetUniformLocation(item_shader, "model")
-        loc_projection=glGetUniformLocation(item_shader, "projection")
-        loc_texture=glGetUniformLocation(item_shader, "texture")
         glUniform1i(loc_texture, 0)
         glUniformMatrix4fv(loc_model, 1, GL_FALSE, glm.value_ptr(self.model))
         glUniformMatrix4fv(loc_projection, 1, GL_FALSE, glm.value_ptr(self.projection))
         self.bind()
         glDrawArrays(GL_TRIANGLES, 0, self.vertex_count)
-        glUseProgram(previous_shader)
     def bind(self):
         glBindBuffer(GL_ARRAY_BUFFER, self.vbo)
         glVertexAttribPointer(self.position, 3, GL_FLOAT, GL_FALSE, 32, ctypes.c_void_p(0))

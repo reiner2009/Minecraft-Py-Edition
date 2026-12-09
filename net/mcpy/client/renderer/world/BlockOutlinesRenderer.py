@@ -12,16 +12,21 @@ from net.mcpy.game import GameStates
 line_shader=None
 position=None
 
+loc_model, loc_view, loc_projection=None, None, None
+
 def init():
-	global line_shader, position
+	global line_shader, position, loc_model, loc_view, loc_projection
 	line_shader=ShaderCompiler(
 		"assets/minecraft/shader/line.vert",
 		"assets/minecraft/shader/line.frag"
 	).createShaderProgram()
 	position=glGetAttribLocation(line_shader, "position")
+	loc_model=glGetUniformLocation(line_shader, "model")
+	loc_view=glGetUniformLocation(line_shader, "view")
+	loc_projection=glGetUniformLocation(line_shader, "projection")
 
 def getVertices(vx,vy,vz):
-	epsilon=0.002
+	epsilon=0.001
 	x=round(vx)
 	y=round(vy)
 	z=round(vz)
@@ -68,9 +73,6 @@ class BlockOutlinesRenderer:
 		self.updateVbo()
 		if Minecraft.level.getBlock(*self.pos)!=Blocks.AIR and Minecraft.level.getBlock(*self.pos)!=Blocks.VOID and GameStates.HUD_VISIBLE:
 			glUseProgram(line_shader)
-			loc_model=glGetUniformLocation(line_shader, "model")
-			loc_view=glGetUniformLocation(line_shader, "view")
-			loc_projection=glGetUniformLocation(line_shader, "projection")
 			glUniformMatrix4fv(loc_model, 1, GL_FALSE, glm.value_ptr(model))
 			glUniformMatrix4fv(loc_view, 1, GL_FALSE, glm.value_ptr(view))
 			glUniformMatrix4fv(loc_projection, 1, GL_FALSE, glm.value_ptr(projection))

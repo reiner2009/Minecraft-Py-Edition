@@ -1,6 +1,6 @@
 {
-	"world_size":1,
-	"height":20,
+	"world_size":6,
+	"height":0,
 	"terrian":[
 		{
 		  "amplitude": 15,
