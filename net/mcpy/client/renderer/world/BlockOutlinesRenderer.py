@@ -67,7 +67,6 @@ class BlockOutlinesRenderer:
 	def render(self, model, view, projection):
 		self.updateVbo()
 		if Minecraft.level.getBlock(*self.pos)!=Blocks.AIR and Minecraft.level.getBlock(*self.pos)!=Blocks.VOID and GameStates.HUD_VISIBLE:
-			previous_shader=glGetIntegerv(GL_CURRENT_PROGRAM)
 			glUseProgram(line_shader)
 			loc_model=glGetUniformLocation(line_shader, "model")
 			loc_view=glGetUniformLocation(line_shader, "view")
@@ -77,7 +76,6 @@ class BlockOutlinesRenderer:
 			glUniformMatrix4fv(loc_projection, 1, GL_FALSE, glm.value_ptr(projection))
 			self.bind()
 			glDrawArrays(GL_LINES, 0, self.vertex_count)
-			glUseProgram(previous_shader)
 	def updateVbo(self):
 		px, py, pz, bx, by, bz = GameClient.attributes["local_player"].getTrackedPos(Minecraft.level)
 		self.pos = bx, by, bz
