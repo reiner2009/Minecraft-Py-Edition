@@ -9,6 +9,11 @@ tick_mainloop=True
 
 client_tick_event=threading.Event()
 
+world_events=[]
+
+def addEvent(event):
+	world_events.append(event)
+
 def tickEntityMovement():
 	while entity_movement_tick_mainloop:
 		InputHandler.tickPlayerMovement()
@@ -16,6 +21,9 @@ def tickEntityMovement():
 		
 def tick():
 	while tick_mainloop:
+		for event in world_events:
+			event()
+		world_events.clear()
 		time.sleep(1/20)
 
 def tickClient():

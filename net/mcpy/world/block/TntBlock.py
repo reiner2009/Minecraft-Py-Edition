@@ -5,5 +5,7 @@ class TntBlock(FallingBlock):
 	def __init__(self, id):
 		super().__init__(id)
 	def onPlace(self, px,py,pz,bx,by,bz, entity, level):
-		level.explode(*self.pos, 5)
-		return BlockUpdateResult.SUCCESS
+		from net.mcpy.game import GameTickThread
+		GameTickThread.addEvent(lambda:level.explode(*self.pos, 5))
+		GameTickThread.addEvent(lambda:GameTickThread.client_tick_event.set())
+		return BlockUpdateResult.PASS
